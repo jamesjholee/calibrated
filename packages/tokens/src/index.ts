@@ -41,6 +41,10 @@ export const color = {
     fg: v('color-danger-fg'),
     on: v('color-on-danger'),
   },
+  success: {
+    bgSubtle: v('color-success-bg-subtle'),
+    fg: v('color-success-fg'),
+  },
   focusRing: v('color-focus-ring'),
 } as const;
 

@@ -44,11 +44,14 @@ export function SignUp() {
 
 ### Theming
 
-Dark mode is a `data-theme` attribute. Brand changes are CSS variable overrides. There is no
-theme provider and no JavaScript involved.
+Dark mode is a `data-theme="dark"` attribute or a `dark` class, whichever your app already
+uses. Brand changes are CSS variable overrides. There is no theme provider and no JavaScript
+involved.
 
 ```html
 <html data-theme="dark"></html>
+<!-- or -->
+<html class="dark"></html>
 ```
 
 ```css
@@ -56,8 +59,23 @@ theme provider and no JavaScript involved.
   --ds-color-accent-bg: #0f766e;
   --ds-color-accent-bg-hover: #115e59;
   --ds-button-radius: 9999px;
+  --ds-button-text-transform: uppercase;
 }
 ```
+
+Overrides can be scoped. Set tokens on any element to restyle only what is inside it, for
+example a form that sits on a colored section. Add `class="light"` or `data-theme="light"` to
+pin a region to the light palette inside a dark page.
+
+```css
+.contact-section {
+  --ds-color-bg-surface: #ffffff;
+  --ds-color-border-strong: #ffffff;
+  --ds-color-focus-ring: #f0b012;
+}
+```
+
+The "Examples / Custom theme" story in Storybook restyles the whole library this way.
 
 ## Architecture
 
@@ -131,6 +149,7 @@ page correctly:
 - [x] First npm release (0.1.0)
 - [x] Content and layout: Textarea, Badge, Card, Separator, Link, SkipLink, Heading, Text,
       Container, Stack, Grid
+- [x] Alert, scoped theming and class-based dark mode
 - [ ] Form controls: Checkbox, Radio, Switch
 - [ ] Overlays: Dialog, Popover, Tooltip, Menu, Select
 - [ ] Composites: Tabs, Accordion, Toast, Combobox

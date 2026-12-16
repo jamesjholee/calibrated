@@ -9,6 +9,7 @@ const badgeVariants = cva(styles.root, {
       neutral: styles.neutral,
       accent: styles.accent,
       danger: styles.danger,
+      success: styles.success,
       outline: styles.outline,
     },
     size: {

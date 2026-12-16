@@ -110,6 +110,8 @@ export const Colors: Story = {
             'color-danger-bg-active',
             'color-danger-bg-subtle',
             'color-on-danger',
+            'color-success-bg-subtle',
+            'color-success-fg',
           ]}
         />
       </Section>
@@ -125,6 +127,9 @@ export const Colors: Story = {
         <Swatches
           names={steps('blue', [50, 100, 200, 300, 400, 500, 600, 700, 800, 900])}
         />
+      </Section>
+      <Section title="Primitive: green">
+        <Swatches names={steps('green', [50, 300, 700, 900])} />
       </Section>
       <Section title="Primitive: red">
         <Swatches names={steps('red', [50, 100, 300, 400, 500, 600, 700, 800, 900])} />

@@ -1,14 +1,13 @@
 .root {
-  --ds-input-radius: var(--ds-radius-md);
-
+  /* Component tokens, read with fallbacks: --ds-input-radius, --ds-input-border-width */
   box-sizing: border-box;
   width: 100%;
   height: var(--_height);
   margin: 0;
   padding: 0 var(--_padding-x);
   /* The strong border keeps the control boundary at 3:1 contrast (WCAG 1.4.11). */
-  border: 1px solid var(--ds-color-border-strong);
-  border-radius: var(--ds-input-radius);
+  border: var(--ds-input-border-width, 1px) solid var(--ds-color-border-strong);
+  border-radius: var(--ds-input-radius, var(--ds-radius-md));
   background-color: var(--ds-color-bg-surface);
   color: var(--ds-color-fg-default);
   font-family: var(--ds-font-sans);

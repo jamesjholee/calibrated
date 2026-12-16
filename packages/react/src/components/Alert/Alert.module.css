@@ -1,0 +1,60 @@
+.root {
+  /* Component token, read with a fallback: --ds-alert-radius */
+  box-sizing: border-box;
+  display: flex;
+  gap: var(--ds-space-3);
+  padding: var(--ds-space-3) var(--ds-space-4);
+  border: 1px solid color-mix(in srgb, var(--_fg) 35%, transparent);
+  border-radius: var(--ds-alert-radius, var(--ds-radius-md));
+  background-color: var(--_bg);
+  color: var(--ds-color-fg-default);
+  font-family: var(--ds-font-sans);
+  font-size: var(--ds-font-size-sm);
+  line-height: var(--ds-line-height-normal);
+}
+
+.neutral {
+  --_bg: var(--ds-color-bg-subtle);
+  --_fg: var(--ds-color-fg-muted);
+}
+
+.info {
+  --_bg: var(--ds-color-accent-bg-subtle);
+  --_fg: var(--ds-color-accent-fg);
+}
+
+.success {
+  --_bg: var(--ds-color-success-bg-subtle);
+  --_fg: var(--ds-color-success-fg);
+}
+
+.danger {
+  --_bg: var(--ds-color-danger-bg-subtle);
+  --_fg: var(--ds-color-danger-fg);
+}
+
+.icon {
+  flex-shrink: 0;
+  width: 1.25em;
+  height: 1.25em;
+  /* Lines the icon up with the first line of text. */
+  margin-block-start: 0.125em;
+  color: var(--_fg);
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-1);
+  min-width: 0;
+}
+
+.title {
+  font-weight: var(--ds-font-weight-semibold);
+}
+
+.content a {
+  color: inherit;
+  text-decoration-line: underline;
+  text-underline-offset: 0.2em;
+}

@@ -51,8 +51,11 @@ Multi-part components are compound and mirror Base UI's part names: `Dialog.Root
 - Every interactive element has a visible `:focus-visible` ring using `--ds-color-focus-ring`.
 - Wrap hover styles in `@media (hover: hover)`.
 - Respect `prefers-reduced-motion`.
-- Component-level tokens use the public `--ds-<component>-*` prefix. Private working variables
-  use `--_name`.
+- Component-level tokens use the public `--ds-<component>-*` prefix. Read them with a fallback,
+  `var(--ds-button-radius, var(--ds-radius-md))`, and never declare them in component CSS. A
+  declaration on the component would override the value a consumer sets on `:root` or an
+  ancestor.
+- Private working variables use `--_name`.
 
 ## Client boundary
 

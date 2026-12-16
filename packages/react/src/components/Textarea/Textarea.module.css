@@ -1,6 +1,5 @@
 .root {
-  --ds-textarea-radius: var(--ds-radius-md);
-
+  /* Component tokens, read with fallbacks: --ds-textarea-radius, --ds-textarea-border-width */
   box-sizing: border-box;
   display: block;
   width: 100%;
@@ -8,8 +7,8 @@
   margin: 0;
   padding: var(--ds-space-2) var(--ds-space-3);
   /* The strong border keeps the control boundary at 3:1 contrast (WCAG 1.4.11). */
-  border: 1px solid var(--ds-color-border-strong);
-  border-radius: var(--ds-textarea-radius);
+  border: var(--ds-textarea-border-width, 1px) solid var(--ds-color-border-strong);
+  border-radius: var(--ds-textarea-radius, var(--ds-radius-md));
   background-color: var(--ds-color-bg-surface);
   color: var(--ds-color-fg-default);
   font-family: var(--ds-font-sans);

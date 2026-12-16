@@ -1,5 +1,6 @@
 .root {
-  --ds-badge-radius: var(--ds-radius-sm);
+  /* Component token, read with a fallback: --ds-badge-radius */
+  --_radius: var(--ds-badge-radius, var(--ds-radius-sm));
 
   box-sizing: border-box;
   display: inline-flex;
@@ -8,7 +9,7 @@
   height: var(--_height);
   padding: 0 var(--_padding-x);
   border: 1px solid var(--_border, transparent);
-  border-radius: var(--ds-badge-radius);
+  border-radius: var(--_radius);
   background-color: var(--_bg);
   color: var(--_fg);
   font-family: var(--ds-font-sans);
@@ -33,6 +34,11 @@
   --_fg: var(--ds-color-danger-fg);
 }
 
+.success {
+  --_bg: var(--ds-color-success-bg-subtle);
+  --_fg: var(--ds-color-success-fg);
+}
+
 .outline {
   --_bg: transparent;
   --_fg: var(--ds-color-fg-muted);
@@ -50,7 +56,7 @@
 }
 
 .pill {
-  --ds-badge-radius: var(--ds-radius-full);
+  --_radius: var(--ds-radius-full);
 }
 
 .pill.sm {
