@@ -1,0 +1,36 @@
+.root {
+  margin: 0;
+  color: var(--ds-color-fg-default);
+  font-family: var(--ds-font-sans);
+  font-size: var(--_size);
+  font-weight: var(--ds-font-weight-semibold);
+  line-height: var(--ds-line-height-tight);
+  letter-spacing: var(--_tracking, 0);
+  text-wrap: balance;
+}
+
+.xs {
+  --_size: var(--ds-font-size-sm);
+}
+
+.sm {
+  --_size: var(--ds-font-size-md);
+}
+
+.md {
+  --_size: var(--ds-font-size-lg);
+}
+
+.lg {
+  --_size: var(--ds-font-size-xl);
+}
+
+.xl {
+  --_size: var(--ds-font-size-2xl);
+  --_tracking: -0.01em;
+}
+
+.xxl {
+  --_size: var(--ds-font-size-3xl);
+  --_tracking: -0.02em;
+}

@@ -103,10 +103,12 @@ export const Colors: Story = {
             'color-accent-bg',
             'color-accent-bg-hover',
             'color-accent-bg-active',
+            'color-accent-bg-subtle',
             'color-on-accent',
             'color-danger-bg',
             'color-danger-bg-hover',
             'color-danger-bg-active',
+            'color-danger-bg-subtle',
             'color-on-danger',
           ]}
         />
@@ -125,7 +127,7 @@ export const Colors: Story = {
         />
       </Section>
       <Section title="Primitive: red">
-        <Swatches names={steps('red', [50, 100, 300, 400, 500, 600, 700, 800])} />
+        <Swatches names={steps('red', [50, 100, 300, 400, 500, 600, 700, 800, 900])} />
       </Section>
     </>
   ),

@@ -47,6 +47,7 @@
   --ds-red-600: #c53030;
   --ds-red-700: #a12626;
   --ds-red-800: #7f2020;
+  --ds-red-900: #4a1414;
 
   /* Typography */
   --ds-font-sans:
@@ -129,12 +130,14 @@
   --ds-color-accent-bg: var(--ds-blue-600);
   --ds-color-accent-bg-hover: var(--ds-blue-700);
   --ds-color-accent-bg-active: var(--ds-blue-800);
+  --ds-color-accent-bg-subtle: var(--ds-blue-50);
   --ds-color-accent-fg: var(--ds-blue-600);
   --ds-color-on-accent: var(--ds-neutral-0);
 
   --ds-color-danger-bg: var(--ds-red-600);
   --ds-color-danger-bg-hover: var(--ds-red-700);
   --ds-color-danger-bg-active: var(--ds-red-800);
+  --ds-color-danger-bg-subtle: var(--ds-red-50);
   --ds-color-danger-fg: var(--ds-red-600);
   --ds-color-on-danger: var(--ds-neutral-0);
 
@@ -168,12 +171,14 @@
   --ds-color-accent-bg: var(--ds-blue-300);
   --ds-color-accent-bg-hover: var(--ds-blue-200);
   --ds-color-accent-bg-active: var(--ds-blue-100);
+  --ds-color-accent-bg-subtle: var(--ds-blue-900);
   --ds-color-accent-fg: var(--ds-blue-300);
   --ds-color-on-accent: var(--ds-neutral-950);
 
   --ds-color-danger-bg: var(--ds-red-400);
   --ds-color-danger-bg-hover: var(--ds-red-300);
   --ds-color-danger-bg-active: var(--ds-red-100);
+  --ds-color-danger-bg-subtle: var(--ds-red-900);
   --ds-color-danger-fg: var(--ds-red-400);
   --ds-color-on-danger: var(--ds-neutral-950);
 

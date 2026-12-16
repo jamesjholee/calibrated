@@ -56,7 +56,9 @@ Multi-part components are compound and mirror Base UI's part names: `Dialog.Root
 
 ## Client boundary
 
-Files that render Base UI components or use hooks start with `'use client'`. Keep plain
+Files that render Base UI components or use hooks start with `'use client'`. Purely
+presentational components (Badge, Card, Text, Stack and the like) leave it out, so they render
+as server components. Keep plain
 helpers (such as `buttonVariants`) in separate files without the directive so server
 components can import them.
 

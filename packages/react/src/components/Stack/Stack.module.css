@@ -1,0 +1,12 @@
+.root {
+  display: flex;
+  flex-direction: var(--_direction, column);
+  flex-wrap: var(--_wrap, nowrap);
+  align-items: var(--_align, stretch);
+  justify-content: var(--_justify, flex-start);
+  gap: var(--_gap, var(--ds-space-4));
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}

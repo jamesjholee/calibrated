@@ -10,7 +10,7 @@ const preview: Preview = {
     layout: 'centered',
     controls: { expanded: true },
     options: {
-      storySort: { order: ['Foundations', 'Components'] },
+      storySort: { order: ['Foundations', 'Components', 'Layout', 'Examples'] },
     },
     a11y: { test: 'error' },
   },

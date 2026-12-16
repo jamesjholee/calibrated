@@ -28,9 +28,7 @@
   color: var(--ds-color-fg-muted);
 }
 
-.description[data-disabled] {
-  color: var(--ds-color-fg-disabled);
-}
+/* Stays readable when the field is disabled: it often explains why. */
 
 .error {
   color: var(--ds-color-danger-fg);

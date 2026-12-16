@@ -1,0 +1,75 @@
+.root {
+  border-radius: var(--ds-radius-sm);
+  color: var(--_fg);
+  font-family: inherit;
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  transition: color var(--ds-duration-fast) var(--ds-easing-standard);
+}
+
+@media (hover: hover) {
+  .root:hover {
+    text-decoration-thickness: 2px;
+  }
+}
+
+.root:focus-visible {
+  outline: 2px solid var(--ds-color-focus-ring);
+  outline-offset: 2px;
+}
+
+.accent {
+  --_fg: var(--ds-color-accent-fg);
+}
+
+/* Takes the surrounding text color. The underline keeps it recognizable as a link. */
+.inherit {
+  --_fg: inherit;
+}
+
+/* For navigation, where position and context already signal a link. */
+.plain {
+  --_fg: var(--ds-color-fg-default);
+  text-decoration-line: none;
+}
+
+@media (hover: hover) {
+  .plain:hover {
+    text-decoration-line: underline;
+  }
+}
+
+.externalIcon {
+  display: inline-block;
+  width: 0.75em;
+  height: 0.75em;
+  margin-inline-start: 0.2em;
+  vertical-align: baseline;
+}
+
+/*
+ * Stretches the link's hit area over its nearest positioned ancestor (a Card, for
+ * example) while the accessible name stays the link text only.
+ */
+.stretched::after {
+  position: absolute;
+  inset: 0;
+  content: '';
+}
+
+.stretched:focus-visible {
+  outline: none;
+}
+
+.stretched:focus-visible::after {
+  border-radius: inherit;
+  outline: 2px solid var(--ds-color-focus-ring);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root {
+    transition: none;
+  }
+}

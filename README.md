@@ -6,7 +6,8 @@ React app can install without extra build configuration.
 
 **[Live Storybook](https://calibrated-19al.vercel.app)**
 
-> Status: early. Tokens, Button, Field and Input are complete. See the roadmap below.
+> Status: early. Forms, content and layout components are complete. Overlays are next. See the
+> roadmap below.
 
 ## Packages
 
@@ -127,8 +128,10 @@ page correctly:
 - [x] Button, ButtonLink, Field, Input
 - [x] Storybook with theme toggle and token pages
 - [x] CI, Changesets and release workflow
-- [ ] First npm release (0.1.0)
-- [ ] Foundations: Textarea, Checkbox, Radio, Switch, Badge, Card, Separator
+- [x] First npm release (0.1.0)
+- [x] Content and layout: Textarea, Badge, Card, Separator, Link, SkipLink, Heading, Text,
+      Container, Stack, Grid
+- [ ] Form controls: Checkbox, Radio, Switch
 - [ ] Overlays: Dialog, Popover, Tooltip, Menu, Select
 - [ ] Composites: Tabs, Accordion, Toast, Combobox
 
