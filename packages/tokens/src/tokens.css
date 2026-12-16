@@ -1,0 +1,186 @@
+/*
+ * Tessera design tokens
+ *
+ * Tier 1  Primitive  raw values. Never referenced by components.
+ * Tier 2  Semantic   roles (background, foreground, border...). Components use these.
+ * Tier 3  Component  per-component knobs, declared next to the component styles.
+ *
+ * Theming: only semantic tokens change between themes. Light values live on :root,
+ * dark values on [data-theme='dark']. Consumers re-theme by overriding semantic tokens.
+ */
+
+:root {
+  /* ---------- Tier 1: primitives ---------- */
+
+  /* Neutral ramp */
+  --ds-neutral-0: #ffffff;
+  --ds-neutral-50: #f8f9fa;
+  --ds-neutral-100: #f1f3f5;
+  --ds-neutral-200: #e4e7eb;
+  --ds-neutral-300: #cfd4da;
+  --ds-neutral-400: #9aa2ad;
+  --ds-neutral-500: #6b7480;
+  --ds-neutral-600: #4d5560;
+  --ds-neutral-700: #363c45;
+  --ds-neutral-800: #23272e;
+  --ds-neutral-900: #16191e;
+  --ds-neutral-950: #0d0f12;
+
+  /* Accent ramp */
+  --ds-blue-50: #eef3ff;
+  --ds-blue-100: #dbe5ff;
+  --ds-blue-200: #b9ccff;
+  --ds-blue-300: #8eacff;
+  --ds-blue-400: #6289fb;
+  --ds-blue-500: #3f68f0;
+  --ds-blue-600: #2c50d8;
+  --ds-blue-700: #2440b0;
+  --ds-blue-800: #1f378c;
+  --ds-blue-900: #1c3070;
+
+  /* Danger ramp */
+  --ds-red-50: #fef1f1;
+  --ds-red-100: #fde3e3;
+  --ds-red-300: #f7a3a3;
+  --ds-red-400: #f27474;
+  --ds-red-500: #e04848;
+  --ds-red-600: #c53030;
+  --ds-red-700: #a12626;
+  --ds-red-800: #7f2020;
+
+  /* Typography */
+  --ds-font-sans:
+    ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
+    sans-serif;
+  --ds-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --ds-font-size-xs: 0.75rem;
+  --ds-font-size-sm: 0.875rem;
+  --ds-font-size-md: 1rem;
+  --ds-font-size-lg: 1.125rem;
+  --ds-font-size-xl: 1.25rem;
+  --ds-font-size-2xl: 1.5rem;
+  --ds-font-size-3xl: 1.875rem;
+
+  --ds-font-weight-regular: 400;
+  --ds-font-weight-medium: 500;
+  --ds-font-weight-semibold: 600;
+
+  --ds-line-height-tight: 1.25;
+  --ds-line-height-normal: 1.5;
+
+  /* Spacing: 4px base */
+  --ds-space-0: 0;
+  --ds-space-1: 0.25rem;
+  --ds-space-2: 0.5rem;
+  --ds-space-3: 0.75rem;
+  --ds-space-4: 1rem;
+  --ds-space-5: 1.25rem;
+  --ds-space-6: 1.5rem;
+  --ds-space-8: 2rem;
+  --ds-space-10: 2.5rem;
+  --ds-space-12: 3rem;
+  --ds-space-16: 4rem;
+
+  /* Control heights shared by buttons, inputs and selects */
+  --ds-size-control-sm: 2rem;
+  --ds-size-control-md: 2.5rem;
+  --ds-size-control-lg: 3rem;
+
+  /* Radius */
+  --ds-radius-sm: 0.25rem;
+  --ds-radius-md: 0.375rem;
+  --ds-radius-lg: 0.625rem;
+  --ds-radius-full: 9999px;
+
+  /* Motion */
+  --ds-duration-fast: 100ms;
+  --ds-duration-base: 150ms;
+  --ds-duration-slow: 250ms;
+  --ds-easing-standard: cubic-bezier(0.2, 0, 0, 1);
+
+  /* Layers */
+  --ds-z-base: 0;
+  --ds-z-dropdown: 1000;
+  --ds-z-overlay: 1100;
+  --ds-z-modal: 1200;
+  --ds-z-popover: 1300;
+  --ds-z-toast: 1400;
+  --ds-z-tooltip: 1500;
+
+  /* ---------- Tier 2: semantic (light) ---------- */
+  color-scheme: light;
+
+  --ds-color-bg-canvas: var(--ds-neutral-0);
+  --ds-color-bg-surface: var(--ds-neutral-0);
+  --ds-color-bg-subtle: var(--ds-neutral-100);
+  --ds-color-bg-subtle-hover: var(--ds-neutral-200);
+  --ds-color-bg-subtle-active: var(--ds-neutral-300);
+  --ds-color-bg-disabled: var(--ds-neutral-100);
+
+  --ds-color-fg-default: var(--ds-neutral-900);
+  --ds-color-fg-muted: var(--ds-neutral-600);
+  --ds-color-fg-placeholder: var(--ds-neutral-500);
+  --ds-color-fg-disabled: var(--ds-neutral-400);
+
+  --ds-color-border-default: var(--ds-neutral-300);
+  --ds-color-border-strong: var(--ds-neutral-500);
+
+  --ds-color-accent-bg: var(--ds-blue-600);
+  --ds-color-accent-bg-hover: var(--ds-blue-700);
+  --ds-color-accent-bg-active: var(--ds-blue-800);
+  --ds-color-accent-fg: var(--ds-blue-600);
+  --ds-color-on-accent: var(--ds-neutral-0);
+
+  --ds-color-danger-bg: var(--ds-red-600);
+  --ds-color-danger-bg-hover: var(--ds-red-700);
+  --ds-color-danger-bg-active: var(--ds-red-800);
+  --ds-color-danger-fg: var(--ds-red-600);
+  --ds-color-on-danger: var(--ds-neutral-0);
+
+  --ds-color-focus-ring: var(--ds-blue-500);
+
+  --ds-shadow-xs: 0 1px 2px rgb(13 15 18 / 0.06);
+  --ds-shadow-sm: 0 1px 3px rgb(13 15 18 / 0.1), 0 1px 2px rgb(13 15 18 / 0.06);
+  --ds-shadow-md: 0 4px 12px rgb(13 15 18 / 0.1), 0 2px 4px rgb(13 15 18 / 0.06);
+  --ds-shadow-lg: 0 12px 32px rgb(13 15 18 / 0.14), 0 4px 8px rgb(13 15 18 / 0.06);
+}
+
+/* ---------- Tier 2: semantic (dark) ---------- */
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  --ds-color-bg-canvas: var(--ds-neutral-950);
+  --ds-color-bg-surface: var(--ds-neutral-900);
+  --ds-color-bg-subtle: var(--ds-neutral-800);
+  --ds-color-bg-subtle-hover: var(--ds-neutral-700);
+  --ds-color-bg-subtle-active: var(--ds-neutral-600);
+  --ds-color-bg-disabled: var(--ds-neutral-800);
+
+  --ds-color-fg-default: var(--ds-neutral-50);
+  --ds-color-fg-muted: var(--ds-neutral-400);
+  --ds-color-fg-placeholder: var(--ds-neutral-400);
+  --ds-color-fg-disabled: var(--ds-neutral-600);
+
+  --ds-color-border-default: var(--ds-neutral-700);
+  --ds-color-border-strong: var(--ds-neutral-500);
+
+  --ds-color-accent-bg: var(--ds-blue-300);
+  --ds-color-accent-bg-hover: var(--ds-blue-200);
+  --ds-color-accent-bg-active: var(--ds-blue-100);
+  --ds-color-accent-fg: var(--ds-blue-300);
+  --ds-color-on-accent: var(--ds-neutral-950);
+
+  --ds-color-danger-bg: var(--ds-red-400);
+  --ds-color-danger-bg-hover: var(--ds-red-300);
+  --ds-color-danger-bg-active: var(--ds-red-100);
+  --ds-color-danger-fg: var(--ds-red-400);
+  --ds-color-on-danger: var(--ds-neutral-950);
+
+  --ds-color-focus-ring: var(--ds-blue-300);
+
+  --ds-shadow-xs: 0 1px 2px rgb(0 0 0 / 0.4);
+  --ds-shadow-sm: 0 1px 3px rgb(0 0 0 / 0.5), 0 1px 2px rgb(0 0 0 / 0.4);
+  --ds-shadow-md: 0 4px 12px rgb(0 0 0 / 0.5), 0 2px 4px rgb(0 0 0 / 0.4);
+  --ds-shadow-lg: 0 12px 32px rgb(0 0 0 / 0.6), 0 4px 8px rgb(0 0 0 / 0.4);
+}

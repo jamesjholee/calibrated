@@ -1,0 +1,70 @@
+.root {
+  --ds-input-radius: var(--ds-radius-md);
+
+  box-sizing: border-box;
+  width: 100%;
+  height: var(--_height);
+  margin: 0;
+  padding: 0 var(--_padding-x);
+  /* The strong border keeps the control boundary at 3:1 contrast (WCAG 1.4.11). */
+  border: 1px solid var(--ds-color-border-strong);
+  border-radius: var(--ds-input-radius);
+  background-color: var(--ds-color-bg-surface);
+  color: var(--ds-color-fg-default);
+  font-family: var(--ds-font-sans);
+  font-size: var(--_font-size);
+  line-height: var(--ds-line-height-normal);
+  transition: border-color var(--ds-duration-fast) var(--ds-easing-standard);
+}
+
+.root::placeholder {
+  color: var(--ds-color-fg-placeholder);
+  opacity: 1;
+}
+
+.root:focus-visible {
+  border-color: var(--ds-color-focus-ring);
+  outline: 2px solid var(--ds-color-focus-ring);
+  outline-offset: -1px;
+}
+
+.root[data-invalid] {
+  border-color: var(--ds-color-danger-fg);
+}
+
+.root[data-invalid]:focus-visible {
+  outline-color: var(--ds-color-danger-fg);
+}
+
+.root[data-disabled],
+.root:disabled {
+  border-color: var(--ds-color-border-default);
+  background-color: var(--ds-color-bg-disabled);
+  color: var(--ds-color-fg-disabled);
+  cursor: not-allowed;
+}
+
+.sm {
+  --_height: var(--ds-size-control-sm);
+  --_padding-x: var(--ds-space-2);
+  --_font-size: var(--ds-font-size-sm);
+}
+
+/* 16px text at md and lg stops iOS Safari from zooming the page on focus. */
+.md {
+  --_height: var(--ds-size-control-md);
+  --_padding-x: var(--ds-space-3);
+  --_font-size: var(--ds-font-size-md);
+}
+
+.lg {
+  --_height: var(--ds-size-control-lg);
+  --_padding-x: var(--ds-space-4);
+  --_font-size: var(--ds-font-size-md);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root {
+    transition: none;
+  }
+}

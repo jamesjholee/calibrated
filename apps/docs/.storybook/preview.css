@@ -1,0 +1,8 @@
+/* Storybook canvas only. Follows the active theme so stories sit on the real canvas color. */
+html,
+body,
+.docs-story {
+  background-color: var(--ds-color-bg-canvas);
+  color: var(--ds-color-fg-default);
+  font-family: var(--ds-font-sans);
+}
