@@ -103,6 +103,7 @@ pnpm build          # build tokens and components
 pnpm test           # unit and accessibility tests
 pnpm typecheck
 pnpm lint
+pnpm changeset      # describe a change for the next release
 ```
 
 Conventions for adding a component are in [CONTRIBUTING.md](./CONTRIBUTING.md).
@@ -123,7 +124,8 @@ page correctly:
 - [x] Monorepo, build and tokens with light and dark themes
 - [x] Button, ButtonLink, Field, Input
 - [x] Storybook with theme toggle and token pages
-- [ ] CI, Changesets and first npm release
+- [x] CI, Changesets and release workflow
+- [ ] First npm release (0.1.0)
 - [ ] Foundations: Textarea, Checkbox, Radio, Switch, Badge, Card, Separator
 - [ ] Overlays: Dialog, Popover, Tooltip, Menu, Select
 - [ ] Composites: Tabs, Accordion, Toast, Combobox

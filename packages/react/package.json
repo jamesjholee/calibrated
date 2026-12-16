@@ -1,6 +1,6 @@
 {
   "name": "@jamesjholee/calibrated-react",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Accessible React components for the Calibrated design system, built on Base UI.",
   "license": "MIT",
   "type": "module",
@@ -53,5 +53,24 @@
   },
   "publishConfig": {
     "access": "public"
-  }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jamesjholee/calibrated.git",
+    "directory": "packages/react"
+  },
+  "homepage": "https://github.com/jamesjholee/calibrated#readme",
+  "bugs": {
+    "url": "https://github.com/jamesjholee/calibrated/issues"
+  },
+  "author": "James Lee",
+  "keywords": [
+    "react",
+    "components",
+    "design-system",
+    "base-ui",
+    "accessibility",
+    "css-variables",
+    "typescript"
+  ]
 }

@@ -1,6 +1,6 @@
 {
   "name": "@jamesjholee/calibrated-tokens",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Design tokens for the Calibrated design system: CSS variables and typed constants.",
   "license": "MIT",
   "type": "module",
@@ -27,5 +27,22 @@
   },
   "publishConfig": {
     "access": "public"
-  }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jamesjholee/calibrated.git",
+    "directory": "packages/tokens"
+  },
+  "homepage": "https://github.com/jamesjholee/calibrated#readme",
+  "bugs": {
+    "url": "https://github.com/jamesjholee/calibrated/issues"
+  },
+  "author": "James Lee",
+  "keywords": [
+    "design-tokens",
+    "css-variables",
+    "design-system",
+    "theming",
+    "dark-mode"
+  ]
 }
