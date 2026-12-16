@@ -92,7 +92,7 @@ export const Disabled: Story = {
   render: (args) => (
     <Field.Root {...args}>
       <Field.Label>Workspace</Field.Label>
-      <Input defaultValue="tessera" />
+      <Input defaultValue="calibrated" />
       <Field.Description>Contact an admin to rename the workspace.</Field.Description>
     </Field.Root>
   ),

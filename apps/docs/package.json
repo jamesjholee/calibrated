@@ -1,5 +1,5 @@
 {
-  "name": "@tessera/docs",
+  "name": "@calibrated/docs",
   "private": true,
   "version": "0.0.0",
   "type": "module",
@@ -9,8 +9,8 @@
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {
-    "@jamesjholee/tessera-react": "workspace:*",
-    "@jamesjholee/tessera-tokens": "workspace:*",
+    "@jamesjholee/calibrated-react": "workspace:*",
+    "@jamesjholee/calibrated-tokens": "workspace:*",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
   },

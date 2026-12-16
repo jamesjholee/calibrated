@@ -1,5 +1,5 @@
 {
-  "name": "tessera",
+  "name": "calibrated",
   "private": true,
   "type": "module",
   "packageManager": "pnpm@10.28.0",
@@ -8,8 +8,8 @@
   },
   "scripts": {
     "build": "turbo run build",
-    "dev": "pnpm --filter @tessera/docs dev",
-    "storybook": "pnpm --filter @tessera/docs dev",
+    "dev": "pnpm --filter @calibrated/docs dev",
+    "storybook": "pnpm --filter @calibrated/docs dev",
     "build:docs": "turbo run build:docs",
     "test": "turbo run test",
     "typecheck": "turbo run typecheck",

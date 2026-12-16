@@ -1,5 +1,5 @@
 /**
- * Typed references to the Tessera CSS variables, for use in JS (inline styles,
+ * Typed references to the Calibrated CSS variables, for use in JS (inline styles,
  * charts, canvas). Values are `var(--ds-*)` strings, so they follow the active theme.
  *
  * tokens.css is the source of truth. `pnpm build` fails if a name here is missing there.

@@ -1,5 +1,5 @@
 /*
- * Tessera design tokens
+ * Calibrated design tokens
  *
  * Tier 1  Primitive  raw values. Never referenced by components.
  * Tier 2  Semantic   roles (background, foreground, border...). Components use these.

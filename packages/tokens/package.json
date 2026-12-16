@@ -1,7 +1,7 @@
 {
-  "name": "@jamesjholee/tessera-tokens",
+  "name": "@jamesjholee/calibrated-tokens",
   "version": "0.0.0",
-  "description": "Design tokens for the Tessera design system: CSS variables and typed constants.",
+  "description": "Design tokens for the Calibrated design system: CSS variables and typed constants.",
   "license": "MIT",
   "type": "module",
   "sideEffects": [

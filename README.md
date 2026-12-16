@@ -1,6 +1,6 @@
-# Tessera
+# Calibrated
 
-A React and TypeScript design system built on [Base UI](https://base-ui.com). Tessera ships
+A React and TypeScript design system built on [Base UI](https://base-ui.com). Calibrated ships
 accessible components, a three-tier token system, and light and dark themes, in a package any
 React app can install without extra build configuration.
 
@@ -8,21 +8,21 @@ React app can install without extra build configuration.
 
 ## Packages
 
-| Package                       | What it is                                            |
-| ----------------------------- | ----------------------------------------------------- |
-| `@jamesjholee/tessera-react`  | React components with compiled CSS                    |
-| `@jamesjholee/tessera-tokens` | Design tokens as CSS variables and typed constants    |
-| `apps/docs`                   | Storybook: component docs, playground and token pages |
+| Package                          | What it is                                            |
+| -------------------------------- | ----------------------------------------------------- |
+| `@jamesjholee/calibrated-react`  | React components with compiled CSS                    |
+| `@jamesjholee/calibrated-tokens` | Design tokens as CSS variables and typed constants    |
+| `apps/docs`                      | Storybook: component docs, playground and token pages |
 
 ## Usage
 
 ```bash
-pnpm add @jamesjholee/tessera-react
+pnpm add @jamesjholee/calibrated-react
 ```
 
 ```tsx
-import { Button, Field, Input } from '@jamesjholee/tessera-react';
-import '@jamesjholee/tessera-react/styles.css';
+import { Button, Field, Input } from '@jamesjholee/calibrated-react';
+import '@jamesjholee/calibrated-react/styles.css';
 
 export function SignUp() {
   return (
@@ -72,7 +72,7 @@ Component tokens (`--ds-button-radius`) exist only where a component needs its o
 Components never reference primitives.
 
 **Behavior comes from Base UI, styling is ours.** Base UI handles focus management, keyboard
-interaction and ARIA wiring. Each Tessera component wraps a Base UI part, applies CSS Modules
+interaction and ARIA wiring. Each Calibrated component wraps a Base UI part, applies CSS Modules
 classes, and styles states through Base UI's data attributes (`[data-disabled]`,
 `[data-invalid]`).
 
@@ -131,4 +131,3 @@ page correctly:
 ## License
 
 MIT
-# tessera

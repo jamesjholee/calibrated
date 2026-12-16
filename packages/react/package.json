@@ -1,7 +1,7 @@
 {
-  "name": "@jamesjholee/tessera-react",
+  "name": "@jamesjholee/calibrated-react",
   "version": "0.0.0",
-  "description": "Accessible React components for the Tessera design system, built on Base UI.",
+  "description": "Accessible React components for the Calibrated design system, built on Base UI.",
   "license": "MIT",
   "type": "module",
   "sideEffects": [
@@ -33,7 +33,7 @@
     "clsx": "^2.1.1"
   },
   "devDependencies": {
-    "@jamesjholee/tessera-tokens": "workspace:*",
+    "@jamesjholee/calibrated-tokens": "workspace:*",
     "@storybook/react-vite": "^11.0.6",
     "@testing-library/dom": "^10.4.0",
     "@testing-library/jest-dom": "^6.6.0",
