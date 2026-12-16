@@ -1,6 +1,6 @@
 {
   "name": "@jamesjholee/calibrated-react",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Accessible React components for the Calibrated design system, built on Base UI.",
   "license": "MIT",
   "type": "module",
