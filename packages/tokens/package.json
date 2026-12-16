@@ -1,6 +1,6 @@
 {
   "name": "@jamesjholee/calibrated-tokens",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Design tokens for the Calibrated design system: CSS variables and typed constants.",
   "license": "MIT",
   "type": "module",
