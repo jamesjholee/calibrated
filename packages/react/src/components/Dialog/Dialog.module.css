@@ -58,7 +58,8 @@
   pointer-events: auto;
   transition:
     transform var(--ds-duration-slow) var(--ds-easing-standard),
-    opacity var(--ds-duration-base) var(--ds-easing-standard);
+    opacity var(--ds-duration-base) var(--ds-easing-standard),
+    visibility var(--ds-duration-base);
 }
 
 /* The popup takes focus itself when it holds nothing focusable. */
@@ -74,31 +75,18 @@
 }
 
 /*
- * A dialog opened from inside this one: this one stays visible behind it, dimmed,
- * so it is clear which dialog is on top. The nested dialog renders no backdrop.
+ * A dialog opened from inside this one takes its place: this one fades out and
+ * comes back, with its content intact, when the one on top closes. The backdrop
+ * stays, so the page does not flash between the two.
  */
-.popup::after {
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background-color: var(--ds-color-backdrop);
-  content: '';
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity var(--ds-duration-base) var(--ds-easing-standard);
-}
-
-.popup[data-nested-dialog-open]::after {
-  opacity: 1;
-}
-
-/* The overlay sits inside the border, so the border is hidden to match it. */
 .popup[data-nested-dialog-open] {
-  border-color: transparent;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
 }
 
 .center[data-nested-dialog-open] {
-  transform: scale(0.96);
+  transform: scale(0.97);
 }
 
 /* ---------- Placement: center ---------- */
@@ -268,6 +256,11 @@
   padding: 0 var(--_padding) var(--_padding);
 }
 
+/* A dialog with no body, such as a short confirmation, still gets a gap. */
+.header + .footer {
+  padding-block-start: var(--ds-space-4);
+}
+
 .closeButton {
   box-sizing: border-box;
   display: inline-flex;
@@ -321,7 +314,6 @@
 @media (prefers-reduced-motion: reduce) {
   .backdrop,
   .popup,
-  .popup::after,
   .closeButton {
     transition: none;
   }

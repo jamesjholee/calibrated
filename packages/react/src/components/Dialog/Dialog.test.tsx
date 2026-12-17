@@ -261,6 +261,54 @@ describe('Dialog', () => {
     );
   });
 
+  it('closes both dialogs when the nested one also closes its parent', async () => {
+    const user = userEvent.setup();
+    function Confirming() {
+      const [isOpen, setIsOpen] = React.useState(false);
+      return (
+        <Dialog.Root open={isOpen} onOpenChange={setIsOpen}>
+          <Dialog.Trigger>Edit</Dialog.Trigger>
+          <Dialog.Popup>
+            <Dialog.Title>Editor</Dialog.Title>
+            <input aria-label="Note" />
+            <Dialog.Root>
+              <Dialog.Trigger>Cancel</Dialog.Trigger>
+              <Dialog.Popup>
+                <Dialog.Title>Discard?</Dialog.Title>
+                <Dialog.Close>Keep editing</Dialog.Close>
+                <Dialog.Close onClick={() => setIsOpen(false)}>
+                  Throw it away
+                </Dialog.Close>
+              </Dialog.Popup>
+            </Dialog.Root>
+          </Dialog.Popup>
+        </Dialog.Root>
+      );
+    }
+    render(<Confirming />);
+    await user.click(screen.getByRole('button', { name: 'Edit' }));
+    await user.type(await screen.findByLabelText('Note'), 'draft');
+
+    // Keeping the draft brings the editor back with its content.
+    await user.click(screen.getByRole('button', { name: 'Cancel' }));
+    await user.click(await screen.findByRole('button', { name: 'Keep editing' }));
+    await waitFor(() =>
+      expect(screen.queryByRole('dialog', { name: 'Discard?' })).not.toBeInTheDocument(),
+    );
+    expect(screen.getByRole('dialog', { name: 'Editor' })).not.toHaveAttribute(
+      'data-nested-dialog-open',
+    );
+    expect(screen.getByLabelText('Note')).toHaveValue('draft');
+
+    // Discarding closes both and returns focus to the first trigger.
+    await user.click(screen.getByRole('button', { name: 'Cancel' }));
+    await user.click(await screen.findByRole('button', { name: 'Throw it away' }));
+    await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
+    await waitFor(() =>
+      expect(screen.getByRole('button', { name: 'Edit' })).toHaveFocus(),
+    );
+  });
+
   it('leaves the page reachable when it is not modal', async () => {
     const user = userEvent.setup();
     render(

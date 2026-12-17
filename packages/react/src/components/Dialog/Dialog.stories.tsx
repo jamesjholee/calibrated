@@ -316,46 +316,55 @@ export const Controlled: Story = {
 };
 
 /**
- * A dialog can open another one, here to confirm discarding a draft. The first
- * dialog stays visible and dimmed. Escape closes only the one on top, and focus
- * returns to the button that opened it.
+ * Asking before closing. A second dialog opened from inside the first takes its
+ * place, so only the question is on screen. "Keep editing" closes the question
+ * and the first dialog comes back with what was typed. "Discard" closes both,
+ * by also setting the first dialog's `open` to false. The button text is whatever
+ * you write inside each button.
  */
-export const Nested: Story = {
-  render: (args) => (
-    <Dialog.Root>
-      <Dialog.Trigger render={<Button variant="secondary" />}>Add note</Dialog.Trigger>
-      <Dialog.Popup {...args}>
-        <Dialog.Header>
-          <Dialog.Title>Add a note to this run</Dialog.Title>
-          <Dialog.CloseButton />
-        </Dialog.Header>
-        <Dialog.Body>
-          <Field.Root name="note">
-            <Field.Label>Note</Field.Label>
-            <Input defaultValue="Retry with a lower temperature" />
-          </Field.Root>
-        </Dialog.Body>
-        <Dialog.Footer>
-          <Dialog.Root>
-            <Dialog.Trigger render={<Button variant="ghost" />}>Discard</Dialog.Trigger>
-            <Dialog.Popup size="sm">
-              <Dialog.Header>
-                <Dialog.Title>Discard this note?</Dialog.Title>
-                <Dialog.Description>What you typed will be lost.</Dialog.Description>
-              </Dialog.Header>
-              <Dialog.Footer>
-                <Dialog.Close render={<Button variant="ghost" />}>
-                  Keep editing
-                </Dialog.Close>
-                <Dialog.Close render={<Button variant="danger" />}>Discard</Dialog.Close>
-              </Dialog.Footer>
-            </Dialog.Popup>
-          </Dialog.Root>
-          <Dialog.Close render={<Button />}>Save note</Dialog.Close>
-        </Dialog.Footer>
-      </Dialog.Popup>
-    </Dialog.Root>
-  ),
+export const ConfirmBeforeClosing: Story = {
+  render: function ConfirmBeforeClosingStory(args) {
+    const [open, setOpen] = React.useState(false);
+    return (
+      <Dialog.Root open={open} onOpenChange={setOpen}>
+        <Dialog.Trigger render={<Button variant="secondary" />}>Add note</Dialog.Trigger>
+        <Dialog.Popup {...args}>
+          <Dialog.Header>
+            <Dialog.Title>Add a note to this run</Dialog.Title>
+          </Dialog.Header>
+          <Dialog.Body>
+            <Field.Root name="note">
+              <Field.Label>Note</Field.Label>
+              <Input defaultValue="Retry with a lower temperature" />
+            </Field.Root>
+          </Dialog.Body>
+          <Dialog.Footer>
+            <Dialog.Root>
+              <Dialog.Trigger render={<Button variant="ghost" />}>Cancel</Dialog.Trigger>
+              <Dialog.Popup size="sm">
+                <Dialog.Header>
+                  <Dialog.Title>Discard this note?</Dialog.Title>
+                  <Dialog.Description>What you typed will be lost.</Dialog.Description>
+                </Dialog.Header>
+                <Dialog.Footer>
+                  <Dialog.Close render={<Button variant="ghost" />}>
+                    Keep editing
+                  </Dialog.Close>
+                  <Dialog.Close
+                    render={<Button variant="danger" />}
+                    onClick={() => setOpen(false)}
+                  >
+                    Discard
+                  </Dialog.Close>
+                </Dialog.Footer>
+              </Dialog.Popup>
+            </Dialog.Root>
+            <Dialog.Close render={<Button />}>Save note</Dialog.Close>
+          </Dialog.Footer>
+        </Dialog.Popup>
+      </Dialog.Root>
+    );
+  },
 };
 
 /**
