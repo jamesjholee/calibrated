@@ -1,0 +1,62 @@
+/*
+ * Tier 3: component tokens, read with fallbacks and never declared here.
+ *
+ *   --ds-spinner-size   --ds-spinner-thickness   --ds-spinner-color
+ */
+
+.root {
+  display: inline-flex;
+  flex-shrink: 0;
+  color: var(--ds-spinner-color, currentcolor);
+  line-height: 0;
+  vertical-align: middle;
+}
+
+/*
+ * The ring. Button renders this element on its own, sized to its text, so the
+ * loading button and the Spinner are the same drawing.
+ */
+.ring {
+  box-sizing: border-box;
+  display: inline-block;
+  flex-shrink: 0;
+  width: var(--ds-spinner-size, var(--_size, 1em));
+  height: var(--ds-spinner-size, var(--_size, 1em));
+  border: var(--ds-spinner-thickness, var(--_thickness, 2px)) solid currentcolor;
+  border-right-color: transparent;
+  border-radius: var(--ds-radius-full);
+  animation: ds-spinner-spin 0.7s linear infinite;
+}
+
+.sm {
+  --_size: 1rem;
+}
+
+.md {
+  --_size: 1.5rem;
+}
+
+.lg {
+  --_size: 2.5rem;
+  --_thickness: 3px;
+}
+
+@keyframes ds-spinner-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes ds-spinner-pulse {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+/* With reduced motion the ring stops turning and fades in and out instead, so
+   it still reads as busy without any movement. */
+@media (prefers-reduced-motion: reduce) {
+  .ring {
+    animation: ds-spinner-pulse 1.6s ease-in-out infinite;
+  }
+}

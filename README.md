@@ -151,7 +151,7 @@ page correctly:
       Container, Stack, Grid
 - [x] Alert, scoped theming and class-based dark mode
 - [ ] Interactive components for 0.3.0: Tabs (done), Dialog with drawer placements (done), Tooltip (done), Select (done),
-      ToggleGroup (done), Collapsible (done), Spinner, Skeleton
+      ToggleGroup (done), Collapsible (done), Spinner (done), Skeleton (done)
 - [ ] Form controls: Checkbox, Radio, Switch
 - [ ] Overlays: Dialog, Popover, Tooltip, Menu, Select
 - [ ] Composites: Tabs, Accordion, Toast, Combobox

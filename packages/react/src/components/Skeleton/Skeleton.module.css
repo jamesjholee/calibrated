@@ -1,0 +1,63 @@
+/*
+ * Tier 3: component tokens, read with fallbacks and never declared here.
+ *
+ *   --ds-skeleton-bg   --ds-skeleton-radius
+ */
+
+.root {
+  display: block;
+  max-width: 100%;
+  background-color: var(--ds-skeleton-bg, var(--ds-color-bg-subtle-hover));
+  animation: ds-skeleton-pulse 1.6s ease-in-out infinite;
+}
+
+/* One line of text. The height follows the font size of the surrounding text,
+   and the margin fills the rest of the line box so stacked lines keep rhythm. */
+.text {
+  width: 100%;
+  height: 1em;
+  margin-block: calc((1lh - 1em) / 2);
+  border-radius: var(--ds-skeleton-radius, var(--ds-radius-sm));
+}
+
+.rect {
+  width: 100%;
+  height: var(--ds-space-8, 2rem);
+  border-radius: var(--ds-skeleton-radius, var(--ds-radius-md));
+}
+
+.circle {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: var(--ds-radius-full);
+}
+
+.lines {
+  display: block;
+}
+
+/* The last line of a paragraph is shorter, like real text. */
+.lines > .text:last-child:not(:first-child) {
+  width: 60%;
+}
+
+@keyframes ds-skeleton-pulse {
+  50% {
+    opacity: 0.5;
+  }
+}
+
+/* Forced-colors mode replaces backgrounds with the page color, which would make
+   the placeholder invisible, so it opts out and uses a system color. */
+@media (forced-colors: active) {
+  .root {
+    background-color: GrayText;
+    forced-color-adjust: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root {
+    animation: none;
+  }
+}
