@@ -62,6 +62,29 @@ export const SizesAndShapes: Story = {
   ),
 };
 
+/**
+ * `count` shows a bare number. Values of 1,000 and up are shortened and rounded
+ * down, `max` caps the display, and the text inside the badge is read out to say
+ * what is counted. Screen readers always get the full number.
+ */
+export const Counts: Story = {
+  render: () => (
+    <div style={row}>
+      {[3, 42, 999, 1280, 12480, 2345678].map((value) => (
+        <Badge key={value} count={value} variant="accent">
+          items
+        </Badge>
+      ))}
+      <Badge count={250} max={99} variant="danger">
+        errors
+      </Badge>
+      <Badge count={7} size="sm" pill>
+        steps
+      </Badge>
+    </div>
+  ),
+};
+
 /** A group of badges reads best as a list, so screen readers announce the count. */
 export const AsATagList: Story = {
   render: () => (

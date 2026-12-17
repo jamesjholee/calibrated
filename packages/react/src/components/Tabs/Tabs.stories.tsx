@@ -145,19 +145,27 @@ export const ActivateOnFocus: Story = {
   ),
 };
 
-/** Tabs can hold more than text. Keep any count or status readable on its own. */
-export const WithBadges: Story = {
+/**
+ * A count badge shows only the number. The word inside it is read out by screen
+ * readers, so the tab is announced as "Output 3 items". Large counts are shortened.
+ */
+export const WithCounts: Story = {
   render: (args) => (
     <Tabs.Root {...args}>
       <Tabs.List aria-label="Step data">
         <Tabs.Tab value="input">Input</Tabs.Tab>
         <Tabs.Tab value="output">
           Output
-          <Badge size="sm" variant="accent">
-            3 items
+          <Badge size="sm" variant="accent" count={3}>
+            items
           </Badge>
         </Tabs.Tab>
-        <Tabs.Tab value="raw">Raw</Tabs.Tab>
+        <Tabs.Tab value="raw">
+          Raw
+          <Badge size="sm" count={12480}>
+            lines
+          </Badge>
+        </Tabs.Tab>
       </Tabs.List>
       <Panels />
     </Tabs.Root>

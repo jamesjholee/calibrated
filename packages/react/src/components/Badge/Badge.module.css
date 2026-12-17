@@ -66,3 +66,13 @@
 .pill.md {
   --_padding-x: var(--ds-space-3);
 }
+
+/*
+ * A count is at least as wide as it is tall, so one digit sits in a square and
+ * longer values grow sideways. Tabular digits keep the width steady as it changes.
+ */
+.count {
+  justify-content: center;
+  min-width: var(--_height);
+  font-variant-numeric: tabular-nums;
+}
