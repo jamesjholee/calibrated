@@ -1,6 +1,7 @@
 import * as React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Button } from '../Button';
+import { Card } from '../Card';
 import { Dialog } from '../Dialog';
 import { Field } from '../Field';
 import { Text } from '../Text';
@@ -258,6 +259,53 @@ export const InsideADialog: Story = {
         </Dialog.Body>
       </Dialog.Popup>
     </Dialog.Root>
+  ),
+};
+
+/**
+ * The list renders outside the card, at the end of the page, so a card that clips
+ * its content or scrolls does not cut it off. It still follows the trigger when
+ * the card scrolls, and flips above when there is no room below.
+ */
+export const InsideACard: Story = {
+  args: { fullWidth: true },
+  render: (args) => (
+    <Card.Root style={{ width: 300, maxHeight: 220, overflow: 'auto' }}>
+      <Card.Header>
+        <Card.Title>Timeline</Card.Title>
+        <Card.Description>How steps are ordered and replayed.</Card.Description>
+      </Card.Header>
+      <Card.Body>
+        <div style={{ display: 'grid', gap: 16 }}>
+          <Field.Root name="sort">
+            <Field.Label>Sort order</Field.Label>
+            <Select.Root items={sorts} defaultValue="oldest">
+              <Select.Trigger {...args} />
+              <Select.Popup>
+                {sorts.map((sort) => (
+                  <Select.Item key={sort.value} value={sort.value}>
+                    {sort.label}
+                  </Select.Item>
+                ))}
+              </Select.Popup>
+            </Select.Root>
+          </Field.Root>
+          <Field.Root name="speed">
+            <Field.Label>Playback speed</Field.Label>
+            <Select.Root items={speeds} defaultValue="1">
+              <Select.Trigger {...args} />
+              <Select.Popup>
+                {speeds.map((speed) => (
+                  <Select.Item key={speed.value} value={speed.value}>
+                    {speed.label}
+                  </Select.Item>
+                ))}
+              </Select.Popup>
+            </Select.Root>
+          </Field.Root>
+        </div>
+      </Card.Body>
+    </Card.Root>
   ),
 };
 
