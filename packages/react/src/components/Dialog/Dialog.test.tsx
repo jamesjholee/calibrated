@@ -226,6 +226,138 @@ describe('Dialog', () => {
     );
   });
 
+  it('closes only the top dialog on Escape when dialogs are nested', async () => {
+    const user = userEvent.setup();
+    render(
+      <Dialog.Root>
+        <Dialog.Trigger>Open outer</Dialog.Trigger>
+        <Dialog.Popup>
+          <Dialog.Title>Outer</Dialog.Title>
+          <Dialog.Root>
+            <Dialog.Trigger>Open inner</Dialog.Trigger>
+            <Dialog.Popup>
+              <Dialog.Title>Inner</Dialog.Title>
+              <Dialog.Close>Done</Dialog.Close>
+            </Dialog.Popup>
+          </Dialog.Root>
+        </Dialog.Popup>
+      </Dialog.Root>,
+    );
+    await user.click(screen.getByRole('button', { name: 'Open outer' }));
+    const outer = await screen.findByRole('dialog', { name: 'Outer' });
+    await user.click(screen.getByRole('button', { name: 'Open inner' }));
+    await screen.findByRole('dialog', { name: 'Inner' });
+    expect(outer).toHaveAttribute('data-nested-dialog-open');
+    // Only the outermost dialog dims the page.
+    expect(document.querySelectorAll('.backdrop')).toHaveLength(1);
+
+    await user.keyboard('{Escape}');
+    await waitFor(() =>
+      expect(screen.queryByRole('dialog', { name: 'Inner' })).not.toBeInTheDocument(),
+    );
+    expect(screen.getByRole('dialog', { name: 'Outer' })).toBeInTheDocument();
+    await waitFor(() =>
+      expect(screen.getByRole('button', { name: 'Open inner' })).toHaveFocus(),
+    );
+  });
+
+  it('leaves the page reachable when it is not modal', async () => {
+    const user = userEvent.setup();
+    render(
+      <>
+        <a href="#elsewhere">Elsewhere</a>
+        <Example root={{ modal: false }} popup={{ backdrop: false }} />
+      </>,
+    );
+    await open(user);
+
+    expect(screen.getByRole('link', { name: 'Elsewhere' })).toBeInTheDocument();
+    expect(document.querySelector('.backdrop')).not.toBeInTheDocument();
+  });
+
+  it('stays open on an outside click with disablePointerDismissal, and still closes on Escape', async () => {
+    const user = userEvent.setup();
+    render(<Example root={{ disablePointerDismissal: true }} />);
+    await open(user);
+
+    await user.click(document.querySelector('.backdrop') as HTMLElement);
+    expect(screen.getByRole('dialog')).toBeInTheDocument();
+
+    await user.keyboard('{Escape}');
+    await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
+  });
+
+  it('closes on an outside click by default', async () => {
+    const user = userEvent.setup();
+    render(<Example />);
+    await open(user);
+
+    await user.click(document.querySelector('.backdrop') as HTMLElement);
+    await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
+  });
+
+  it('keeps its content in the DOM while closed with keepMounted', async () => {
+    const user = userEvent.setup();
+    render(<Example popup={{ keepMounted: true }} />);
+
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    expect(screen.getByLabelText('Key', { selector: 'input' })).not.toBeVisible();
+
+    const dialog = await open(user);
+    await user.type(screen.getByLabelText('Key', { selector: 'input' }), 'abc');
+    await user.keyboard('{Escape}');
+    await waitFor(() => expect(dialog).not.toBeVisible());
+    expect(screen.getByLabelText('Key', { selector: 'input' })).toHaveValue('abc');
+  });
+
+  it('opens from a detached trigger through a handle, with its payload', async () => {
+    const user = userEvent.setup();
+    const handle = Dialog.createHandle<string>();
+    render(
+      <>
+        <Dialog.Trigger handle={handle} payload="plan">
+          Row one
+        </Dialog.Trigger>
+        <Dialog.Trigger handle={handle} payload="respond">
+          Row two
+        </Dialog.Trigger>
+        <Dialog.Root handle={handle}>
+          {({ payload }) => (
+            <Dialog.Popup>
+              <Dialog.Title>{payload}</Dialog.Title>
+            </Dialog.Popup>
+          )}
+        </Dialog.Root>
+      </>,
+    );
+    await user.click(screen.getByRole('button', { name: 'Row two' }));
+    expect(await screen.findByRole('dialog', { name: 'respond' })).toBeInTheDocument();
+
+    await user.keyboard('{Escape}');
+    await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
+    expect(screen.getByRole('button', { name: 'Row two' })).toHaveFocus();
+  });
+
+  it('submits a form inside it on Enter', async () => {
+    const user = userEvent.setup();
+    const onSubmit = vi.fn((event: React.FormEvent) => event.preventDefault());
+    render(
+      <Dialog.Root>
+        <Dialog.Trigger>Open</Dialog.Trigger>
+        <Dialog.Popup>
+          <form onSubmit={onSubmit}>
+            <Dialog.Title>Rename</Dialog.Title>
+            <input aria-label="Name" />
+            <button type="submit">Save</button>
+          </form>
+        </Dialog.Popup>
+      </Dialog.Root>,
+    );
+    await user.click(screen.getByRole('button', { name: 'Open' }));
+    await user.type(await screen.findByLabelText('Name'), 'x{Enter}');
+    expect(onSubmit).toHaveBeenCalledTimes(1);
+  });
+
   it('has no accessibility violations when open', async () => {
     const user = userEvent.setup();
     render(<Example />);

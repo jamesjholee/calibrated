@@ -32,6 +32,12 @@ export type DialogCloseProps = React.ComponentPropsWithoutRef<typeof BaseDialog.
 /** Closes the dialog. Unstyled, like the trigger: compose it with a Button through `render`. */
 export const DialogClose = BaseDialog.Close;
 
+/**
+ * Creates a handle that links a `Dialog.Root` to triggers rendered elsewhere, such
+ * as a button in a toolbar or one per row in a list. Pass it to both as `handle`.
+ */
+export const createDialogHandle = BaseDialog.createHandle;
+
 export type DialogPlacement = 'center' | 'right' | 'left' | 'bottom';
 export type DialogSize = 'sm' | 'md' | 'lg' | 'full';
 
@@ -48,6 +54,16 @@ export interface DialogPopupProps extends WithStringClassName<
    * `full` fills the screen, which suits a detail view on a phone.
    */
   size?: DialogSize;
+  /**
+   * Whether to dim the page behind the dialog. Set it to `false` together with
+   * `modal={false}` on `Dialog.Root`, so the page stays visible and clickable.
+   */
+  backdrop?: boolean;
+  /**
+   * Keeps the dialog in the DOM while it is closed, so its content and state
+   * survive between openings. It is hidden, not removed.
+   */
+  keepMounted?: boolean;
 }
 
 /**
@@ -60,7 +76,15 @@ export interface DialogPopupProps extends WithStringClassName<
  */
 export const DialogPopup = React.forwardRef<HTMLDivElement, DialogPopupProps>(
   function DialogPopup(
-    { placement = 'center', size = 'md', className, children, ...props },
+    {
+      placement = 'center',
+      size = 'md',
+      backdrop = true,
+      keepMounted = false,
+      className,
+      children,
+      ...props
+    },
     forwardedRef,
   ) {
     // The popup element only exists while the dialog is open, so the name check
@@ -90,8 +114,8 @@ export const DialogPopup = React.forwardRef<HTMLDivElement, DialogPopupProps>(
     );
 
     return (
-      <BaseDialog.Portal>
-        <BaseDialog.Backdrop className={styles.backdrop} />
+      <BaseDialog.Portal keepMounted={keepMounted}>
+        {backdrop ? <BaseDialog.Backdrop className={styles.backdrop} /> : null}
         <BaseDialog.Viewport
           className={styles.viewport}
           data-placement={placement}

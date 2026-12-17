@@ -8,3 +8,4 @@ export { DialogBody as Body } from './Dialog';
 export { DialogFooter as Footer } from './Dialog';
 export { DialogClose as Close } from './Dialog';
 export { DialogCloseButton as CloseButton } from './Dialog';
+export { createDialogHandle as createHandle } from './Dialog';

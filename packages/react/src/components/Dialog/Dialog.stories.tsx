@@ -314,3 +314,184 @@ export const Controlled: Story = {
     );
   },
 };
+
+/**
+ * A dialog can open another one, here to confirm discarding a draft. The first
+ * dialog stays visible and dimmed. Escape closes only the one on top, and focus
+ * returns to the button that opened it.
+ */
+export const Nested: Story = {
+  render: (args) => (
+    <Dialog.Root>
+      <Dialog.Trigger render={<Button variant="secondary" />}>Add note</Dialog.Trigger>
+      <Dialog.Popup {...args}>
+        <Dialog.Header>
+          <Dialog.Title>Add a note to this run</Dialog.Title>
+          <Dialog.CloseButton />
+        </Dialog.Header>
+        <Dialog.Body>
+          <Field.Root name="note">
+            <Field.Label>Note</Field.Label>
+            <Input defaultValue="Retry with a lower temperature" />
+          </Field.Root>
+        </Dialog.Body>
+        <Dialog.Footer>
+          <Dialog.Root>
+            <Dialog.Trigger render={<Button variant="ghost" />}>Discard</Dialog.Trigger>
+            <Dialog.Popup size="sm">
+              <Dialog.Header>
+                <Dialog.Title>Discard this note?</Dialog.Title>
+                <Dialog.Description>What you typed will be lost.</Dialog.Description>
+              </Dialog.Header>
+              <Dialog.Footer>
+                <Dialog.Close render={<Button variant="ghost" />}>
+                  Keep editing
+                </Dialog.Close>
+                <Dialog.Close render={<Button variant="danger" />}>Discard</Dialog.Close>
+              </Dialog.Footer>
+            </Dialog.Popup>
+          </Dialog.Root>
+          <Dialog.Close render={<Button />}>Save note</Dialog.Close>
+        </Dialog.Footer>
+      </Dialog.Popup>
+    </Dialog.Root>
+  ),
+};
+
+/**
+ * `modal={false}` on the root with `backdrop={false}` on the popup gives a panel
+ * that leaves the page usable: no dimming, no scroll lock, and Tab can leave it.
+ * Add `disablePointerDismissal` so that clicking the page does not close it.
+ */
+export const NonModal: Story = {
+  args: { placement: 'right', size: 'sm' },
+  render: function NonModalStory(args) {
+    const [count, setCount] = React.useState(0);
+    return (
+      <div style={{ display: 'flex', gap: 12, alignItems: 'center' }}>
+        <Dialog.Root modal={false} disablePointerDismissal>
+          <Dialog.Trigger render={<Button variant="secondary" />}>
+            Open inspector
+          </Dialog.Trigger>
+          <Dialog.Popup {...args} backdrop={false}>
+            <Dialog.Header>
+              <Dialog.Title>Inspector</Dialog.Title>
+              <Dialog.CloseButton />
+            </Dialog.Header>
+            <Dialog.Body>The page behind this panel still works.</Dialog.Body>
+          </Dialog.Popup>
+        </Dialog.Root>
+        <Button variant="ghost" onClick={() => setCount((value) => value + 1)}>
+          Page button, clicked {count} times
+        </Button>
+      </div>
+    );
+  },
+};
+
+/**
+ * For a choice that must be made, `disablePointerDismissal` stops a click outside
+ * from closing the dialog. Escape and the buttons still close it.
+ */
+export const RequiresAChoice: Story = {
+  render: (args) => (
+    <Dialog.Root disablePointerDismissal>
+      <Dialog.Trigger render={<Button variant="danger" />}>Delete run</Dialog.Trigger>
+      <Dialog.Popup {...args} size="sm">
+        <Dialog.Header>
+          <Dialog.Title>Delete this run?</Dialog.Title>
+          <Dialog.Description>
+            The run and its 12 steps are removed for good. This cannot be undone.
+          </Dialog.Description>
+        </Dialog.Header>
+        <Dialog.Footer>
+          <Dialog.Close render={<Button variant="ghost" />}>Cancel</Dialog.Close>
+          <Dialog.Close render={<Button variant="danger" />}>Delete run</Dialog.Close>
+        </Dialog.Footer>
+      </Dialog.Popup>
+    </Dialog.Root>
+  ),
+};
+
+/**
+ * A form inside a dialog submits on Enter as usual. Control the dialog to close it
+ * only when the submission succeeds.
+ */
+export const WithForm: Story = {
+  render: function WithFormStory(args) {
+    const [open, setOpen] = React.useState(false);
+    const [saved, setSaved] = React.useState('none');
+    return (
+      <div style={{ display: 'grid', gap: 12, justifyItems: 'start' }}>
+        <Dialog.Root open={open} onOpenChange={setOpen}>
+          <Dialog.Trigger render={<Button variant="secondary" />}>
+            Rename run
+          </Dialog.Trigger>
+          <Dialog.Popup {...args} size="sm">
+            <form
+              style={{ display: 'contents' }}
+              onSubmit={(event) => {
+                event.preventDefault();
+                setSaved(String(new FormData(event.currentTarget).get('name')));
+                setOpen(false);
+              }}
+            >
+              <Dialog.Header>
+                <Dialog.Title>Rename run</Dialog.Title>
+                <Dialog.CloseButton />
+              </Dialog.Header>
+              <Dialog.Body>
+                <Field.Root name="name">
+                  <Field.Label>Name</Field.Label>
+                  <Input required defaultValue="Weather lookup" />
+                </Field.Root>
+              </Dialog.Body>
+              <Dialog.Footer>
+                <Dialog.Close render={<Button variant="ghost" />}>Cancel</Dialog.Close>
+                <Button type="submit">Rename</Button>
+              </Dialog.Footer>
+            </form>
+          </Dialog.Popup>
+        </Dialog.Root>
+        <Text size="sm" tone="muted">
+          Saved name: {saved}
+        </Text>
+      </div>
+    );
+  },
+};
+
+const stepDialog = Dialog.createHandle<string>();
+
+/**
+ * `Dialog.createHandle()` links one dialog to triggers anywhere on the page, such
+ * as a button in every row. Each trigger can pass a `payload`, and focus returns
+ * to whichever trigger opened the dialog.
+ */
+export const DetachedTriggers: Story = {
+  render: (args) => (
+    <div style={{ display: 'flex', gap: 12 }}>
+      {['plan', 'get_weather', 'respond'].map((step) => (
+        <Dialog.Trigger
+          key={step}
+          handle={stepDialog}
+          payload={step}
+          render={<Button variant="secondary" />}
+        >
+          {step}
+        </Dialog.Trigger>
+      ))}
+      <Dialog.Root handle={stepDialog}>
+        {({ payload }) => (
+          <Dialog.Popup {...args} placement="right" size="sm">
+            <Dialog.Header>
+              <Dialog.Title>{payload}</Dialog.Title>
+              <Dialog.CloseButton />
+            </Dialog.Header>
+            <Dialog.Body>Details for the {payload} step.</Dialog.Body>
+          </Dialog.Popup>
+        )}
+      </Dialog.Root>
+    </div>
+  ),
+};

@@ -53,6 +53,8 @@
   box-shadow: var(--ds-shadow-lg);
   color: var(--ds-color-fg-default);
   font-family: var(--ds-font-sans);
+  /* Content placed straight in the popup, without Dialog.Body, still scrolls. */
+  overflow-y: auto;
   pointer-events: auto;
   transition:
     transform var(--ds-duration-slow) var(--ds-easing-standard),
@@ -63,6 +65,40 @@
 .popup:focus-visible {
   outline: 2px solid var(--ds-color-focus-ring);
   outline-offset: -2px;
+}
+
+/* Kept in the DOM by `keepMounted` while closed. */
+.popup[hidden],
+.backdrop[hidden] {
+  display: none;
+}
+
+/*
+ * A dialog opened from inside this one: this one stays visible behind it, dimmed,
+ * so it is clear which dialog is on top. The nested dialog renders no backdrop.
+ */
+.popup::after {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-color: var(--ds-color-backdrop);
+  content: '';
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--ds-duration-base) var(--ds-easing-standard);
+}
+
+.popup[data-nested-dialog-open]::after {
+  opacity: 1;
+}
+
+/* The overlay sits inside the border, so the border is hidden to match it. */
+.popup[data-nested-dialog-open] {
+  border-color: transparent;
+}
+
+.center[data-nested-dialog-open] {
+  transform: scale(0.96);
 }
 
 /* ---------- Placement: center ---------- */
@@ -285,6 +321,7 @@
 @media (prefers-reduced-motion: reduce) {
   .backdrop,
   .popup,
+  .popup::after,
   .closeButton {
     transition: none;
   }
