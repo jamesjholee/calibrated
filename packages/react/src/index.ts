@@ -13,6 +13,7 @@ export * from './components/Link';
 export * from './components/Separator';
 export * from './components/SkipLink';
 export * from './components/Stack';
+export * from './components/Tabs';
 export * from './components/Text';
 export * from './components/Textarea';
 export * from './components/VisuallyHidden';

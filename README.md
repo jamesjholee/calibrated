@@ -150,6 +150,8 @@ page correctly:
 - [x] Content and layout: Textarea, Badge, Card, Separator, Link, SkipLink, Heading, Text,
       Container, Stack, Grid
 - [x] Alert, scoped theming and class-based dark mode
+- [ ] Interactive components for 0.3.0: Tabs (done), Dialog and Drawer, Tooltip, Select,
+      ToggleGroup, Collapsible, Spinner, Skeleton
 - [ ] Form controls: Checkbox, Radio, Switch
 - [ ] Overlays: Dialog, Popover, Tooltip, Menu, Select
 - [ ] Composites: Tabs, Accordion, Toast, Combobox
