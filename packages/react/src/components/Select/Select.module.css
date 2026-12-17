@@ -1,0 +1,245 @@
+/*
+ * Tier 3: component tokens, read with fallbacks and never declared here.
+ *
+ *   --ds-select-radius         falls back to --ds-input-radius
+ *   --ds-select-border-width   falls back to --ds-input-border-width
+ *   --ds-select-popup-radius   --ds-select-popup-max-height
+ *
+ * The trigger falls back to the Input tokens so that one override keeps every
+ * form control in step.
+ */
+
+/* ---------- Trigger ---------- */
+
+.trigger {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ds-space-2);
+  min-width: 0;
+  max-width: 100%;
+  height: var(--_height);
+  margin: 0;
+  padding: 0 var(--_padding-x);
+  /* The strong border keeps the control boundary at 3:1 contrast (WCAG 1.4.11). */
+  border: var(--ds-select-border-width, var(--ds-input-border-width, 1px)) solid
+    var(--ds-color-border-strong);
+  border-radius: var(--ds-select-radius, var(--ds-input-radius, var(--ds-radius-md)));
+  background-color: var(--ds-color-bg-surface);
+  color: var(--ds-color-fg-default);
+  font-family: var(--ds-font-sans);
+  font-size: var(--_font-size);
+  line-height: var(--ds-line-height-normal);
+  text-align: start;
+  cursor: pointer;
+  user-select: none;
+  transition: border-color var(--ds-duration-fast) var(--ds-easing-standard);
+}
+
+.fullWidth {
+  display: flex;
+  width: 100%;
+}
+
+/*
+ * The background stays the same on hover and while open, like Input, so the
+ * placeholder keeps its contrast. The border shows both states.
+ */
+@media (hover: hover) {
+  .trigger:hover:not([data-disabled]) {
+    border-color: var(--ds-color-fg-muted);
+  }
+}
+
+.trigger[data-popup-open] {
+  border-color: var(--ds-color-focus-ring);
+}
+
+.trigger:focus-visible {
+  border-color: var(--ds-color-focus-ring);
+  outline: 2px solid var(--ds-color-focus-ring);
+  outline-offset: -1px;
+}
+
+.trigger[data-invalid] {
+  border-color: var(--ds-color-danger-fg);
+}
+
+.trigger[data-invalid]:focus-visible {
+  outline-color: var(--ds-color-danger-fg);
+}
+
+.trigger[data-disabled] {
+  border-color: var(--ds-color-border-default);
+  background-color: var(--ds-color-bg-disabled);
+  color: var(--ds-color-fg-disabled);
+  cursor: not-allowed;
+}
+
+.value {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.value[data-placeholder] {
+  color: var(--ds-color-fg-placeholder);
+}
+
+.trigger[data-disabled] .value[data-placeholder] {
+  color: inherit;
+}
+
+.icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  color: var(--ds-color-fg-muted);
+}
+
+.trigger[data-disabled] .icon {
+  color: inherit;
+}
+
+.icon > svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.sm {
+  --_height: var(--ds-size-control-sm);
+  --_padding-x: var(--ds-space-2);
+  --_font-size: var(--ds-font-size-sm);
+}
+
+.md {
+  --_height: var(--ds-size-control-md);
+  --_padding-x: var(--ds-space-3);
+  --_font-size: var(--ds-font-size-md);
+}
+
+.lg {
+  --_height: var(--ds-size-control-lg);
+  --_padding-x: var(--ds-space-4);
+  --_font-size: var(--ds-font-size-md);
+}
+
+/* ---------- Popup ---------- */
+
+/* Above dialogs, so a select inside a dialog opens on top of it. */
+.positioner {
+  z-index: var(--ds-z-popover);
+}
+
+.popup {
+  box-sizing: border-box;
+  min-width: var(--anchor-width);
+  max-width: var(--available-width);
+  max-height: min(var(--ds-select-popup-max-height, 20rem), var(--available-height));
+  padding: var(--ds-space-1);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--ds-color-border-default);
+  border-radius: var(--ds-select-popup-radius, var(--ds-radius-md));
+  background-color: var(--ds-color-bg-surface);
+  box-shadow: var(--ds-shadow-lg);
+  color: var(--ds-color-fg-default);
+  font-family: var(--ds-font-sans);
+  font-size: var(--ds-font-size-sm);
+  transform-origin: var(--transform-origin);
+  transition:
+    opacity var(--ds-duration-fast) var(--ds-easing-standard),
+    transform var(--ds-duration-fast) var(--ds-easing-standard);
+}
+
+.popup:focus-visible {
+  outline: none;
+}
+
+.popup[data-starting-style],
+.popup[data-ending-style] {
+  opacity: 0;
+  transform: scale(0.98);
+}
+
+.item {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: 1rem minmax(0, 1fr);
+  gap: var(--ds-space-2);
+  align-items: center;
+  min-height: var(--ds-size-control-sm);
+  padding: var(--ds-space-1) var(--ds-space-3) var(--ds-space-1) var(--ds-space-2);
+  border-radius: var(--ds-radius-sm);
+  line-height: var(--ds-line-height-normal);
+  cursor: default;
+  user-select: none;
+  outline: none;
+}
+
+/* A larger touch target on touch screens. */
+@media (pointer: coarse) {
+  .item {
+    min-height: var(--ds-size-control-md);
+  }
+}
+
+/* The item under the pointer or the arrow keys. */
+.item[data-highlighted] {
+  background-color: var(--ds-color-bg-subtle-hover);
+}
+
+/* Forced-colors mode drops backgrounds, so the highlight needs an outline. */
+@media (forced-colors: active) {
+  .item[data-highlighted] {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+}
+
+/* Selection is shown by the check mark and weight, not by color alone. */
+.item[data-selected] {
+  font-weight: var(--ds-font-weight-semibold);
+}
+
+.item[data-disabled] {
+  color: var(--ds-color-fg-disabled);
+}
+
+.itemIndicator {
+  display: inline-flex;
+  grid-column: 1;
+  color: var(--ds-color-accent-fg);
+}
+
+.itemIndicator > svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.itemText {
+  grid-column: 2;
+  overflow-wrap: anywhere;
+}
+
+.groupLabel {
+  padding: var(--ds-space-2) var(--ds-space-2) var(--ds-space-1);
+  color: var(--ds-color-fg-muted);
+  font-size: var(--ds-font-size-xs);
+  font-weight: var(--ds-font-weight-semibold);
+}
+
+.separator {
+  height: 1px;
+  margin: var(--ds-space-1) calc(var(--ds-space-1) * -1);
+  background-color: var(--ds-color-border-default);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trigger,
+  .popup {
+    transition: none;
+  }
+}

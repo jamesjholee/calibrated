@@ -11,6 +11,7 @@ export * from './components/Grid';
 export * from './components/Heading';
 export * from './components/Input';
 export * from './components/Link';
+export * from './components/Select';
 export * from './components/Separator';
 export * from './components/SkipLink';
 export * from './components/Stack';
