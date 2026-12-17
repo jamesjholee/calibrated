@@ -136,29 +136,13 @@
   height: 1em;
 }
 
+/* The ring is the shared Spinner drawing. Here it is sized to the button's text. */
 .spinner {
-  box-sizing: border-box;
-  flex-shrink: 0;
-  width: 1em;
-  height: 1em;
-  border: 2px solid currentcolor;
-  border-right-color: transparent;
-  border-radius: var(--ds-radius-full);
-  animation: ds-button-spin 0.7s linear infinite;
-}
-
-@keyframes ds-button-spin {
-  to {
-    transform: rotate(360deg);
-  }
+  --_size: 1em;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .root {
     transition: none;
-  }
-
-  .spinner {
-    animation-duration: 2s;
   }
 }

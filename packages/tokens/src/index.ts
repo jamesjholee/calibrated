@@ -42,10 +42,23 @@ export const color = {
     on: v('color-on-danger'),
   },
   success: {
+    bg: v('color-success-bg'),
+    bgHover: v('color-success-bg-hover'),
+    bgActive: v('color-success-bg-active'),
     bgSubtle: v('color-success-bg-subtle'),
     fg: v('color-success-fg'),
+    on: v('color-on-success'),
+  },
+  warning: {
+    bg: v('color-warning-bg'),
+    bgHover: v('color-warning-bg-hover'),
+    bgActive: v('color-warning-bg-active'),
+    bgSubtle: v('color-warning-bg-subtle'),
+    fg: v('color-warning-fg'),
+    on: v('color-on-warning'),
   },
   focusRing: v('color-focus-ring'),
+  backdrop: v('color-backdrop'),
 } as const;
 
 export const space = {

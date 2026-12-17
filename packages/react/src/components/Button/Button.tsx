@@ -3,6 +3,7 @@
 import * as React from 'react';
 import { Button as BaseButton } from '@base-ui/react/button';
 import { cx } from '../../utils/cx';
+import { SpinnerRing } from '../Spinner/SpinnerRing';
 import { buttonVariants, type ButtonVariantProps } from './buttonVariants';
 import styles from './Button.module.css';
 
@@ -54,7 +55,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(function 
       {...props}
     >
       {loading ? (
-        <span className={styles.spinner} aria-hidden="true" />
+        <SpinnerRing className={styles.spinner} />
       ) : (
         startIcon && (
           <span className={styles.icon} aria-hidden="true">

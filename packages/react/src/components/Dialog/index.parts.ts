@@ -1,0 +1,11 @@
+export { DialogRoot as Root } from './Dialog';
+export { DialogTrigger as Trigger } from './Dialog';
+export { DialogPopup as Popup } from './Dialog';
+export { DialogHeader as Header } from './Dialog';
+export { DialogTitle as Title } from './Dialog';
+export { DialogDescription as Description } from './Dialog';
+export { DialogBody as Body } from './Dialog';
+export { DialogFooter as Footer } from './Dialog';
+export { DialogClose as Close } from './Dialog';
+export { DialogCloseButton as CloseButton } from './Dialog';
+export { createDialogHandle as createHandle } from './Dialog';

@@ -1,0 +1,115 @@
+/*
+ * Tier 3: component tokens, read with fallbacks and never declared here.
+ *
+ *   --ds-collapsible-trigger-padding   --ds-collapsible-panel-padding
+ */
+
+.root {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  font-family: var(--ds-font-sans);
+}
+
+.trigger {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-2);
+  width: 100%;
+  min-height: var(--ds-size-control-sm);
+  margin: 0;
+  padding: var(--ds-collapsible-trigger-padding, var(--ds-space-1) var(--ds-space-2));
+  border: 0;
+  border-radius: var(--ds-radius-sm);
+  background-color: transparent;
+  color: var(--ds-color-fg-default);
+  font-family: inherit;
+  font-size: var(--ds-font-size-sm);
+  font-weight: var(--ds-font-weight-medium);
+  line-height: var(--ds-line-height-normal);
+  text-align: start;
+  cursor: pointer;
+  transition: background-color var(--ds-duration-fast) var(--ds-easing-standard);
+}
+
+@media (hover: hover) {
+  .trigger:hover:not([data-disabled]) {
+    background-color: var(--ds-color-bg-subtle);
+  }
+}
+
+.trigger:active:not([data-disabled]) {
+  background-color: var(--ds-color-bg-subtle-hover);
+}
+
+.trigger:focus-visible {
+  outline: 2px solid var(--ds-color-focus-ring);
+  outline-offset: -2px;
+}
+
+.trigger[data-disabled] {
+  color: var(--ds-color-fg-disabled);
+  cursor: not-allowed;
+}
+
+/* A larger touch target on touch screens. */
+@media (pointer: coarse) {
+  .trigger {
+    min-height: var(--ds-size-control-md);
+  }
+}
+
+/* The chevron points right when closed and turns down when open. */
+.chevron {
+  flex-shrink: 0;
+  width: 1rem;
+  height: 1rem;
+  color: var(--ds-color-fg-muted);
+  transition: transform var(--ds-duration-fast) var(--ds-easing-standard);
+}
+
+.trigger[data-disabled] .chevron {
+  color: inherit;
+}
+
+.trigger[data-panel-open] .chevron {
+  transform: rotate(90deg);
+}
+
+.label {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Base UI measures the content and sets --collapsible-panel-height. */
+.panel {
+  height: var(--collapsible-panel-height);
+  overflow: hidden;
+  transition: height var(--ds-duration-base) var(--ds-easing-standard);
+}
+
+.panel[data-starting-style],
+.panel[data-ending-style] {
+  height: 0;
+}
+
+/* Kept in the DOM while closed by `keepMounted`. */
+.panel[hidden]:not([hidden='until-found']) {
+  display: none;
+}
+
+.content {
+  padding: var(--ds-collapsible-panel-padding, var(--ds-space-2));
+  color: var(--ds-color-fg-default);
+  font-size: var(--ds-font-size-sm);
+  line-height: var(--ds-line-height-normal);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trigger,
+  .chevron,
+  .panel {
+    transition: none;
+  }
+}

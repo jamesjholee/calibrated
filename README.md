@@ -4,10 +4,10 @@ A React and TypeScript design system built on [Base UI](https://base-ui.com). Ca
 accessible components, a three-tier token system, and light and dark themes, in a package any
 React app can install without extra build configuration.
 
-**[Live Storybook](https://calibrated-19al.vercel.app)**
+**[Live Storybook](https://calibrated.jamesjholee.com)**
 
-> Status: early. Forms, content and layout components are complete. Overlays are next. See the
-> roadmap below.
+> Status: early. Forms, content, layout and the first interactive components are complete. See
+> the component list and the roadmap below.
 
 ## Packages
 
@@ -16,6 +16,23 @@ React app can install without extra build configuration.
 | `@jamesjholee/calibrated-react`  | React components with compiled CSS                    |
 | `@jamesjholee/calibrated-tokens` | Design tokens as CSS variables and typed constants    |
 | `apps/docs`                      | Storybook: component docs, playground and token pages |
+
+## Components
+
+| Group      | Components                                             |
+| ---------- | ------------------------------------------------------ |
+| Actions    | `Button`, `ButtonLink`, `Link`, `ToggleGroup`          |
+| Forms      | `Field`, `Input`, `Textarea`, `Select`                 |
+| Overlays   | `Dialog` (with drawer and sheet placements), `Tooltip` |
+| Disclosure | `Tabs`, `Collapsible`                                  |
+| Feedback   | `Alert`, `Badge`, `Spinner`, `Skeleton`                |
+| Content    | `Card`, `Heading`, `Text`, `Separator`                 |
+| Layout     | `Stack`, `Grid`, `Container`                           |
+| Utilities  | `SkipLink`, `VisuallyHidden`, `formatCount`            |
+
+Compound components are namespaces whose parts mirror Base UI: `Dialog.Root`, `Dialog.Popup`,
+`Tabs.List`, `Select.Item` and so on. Every component has a page in Storybook with each variant
+and state.
 
 ## Usage
 
@@ -150,9 +167,11 @@ page correctly:
 - [x] Content and layout: Textarea, Badge, Card, Separator, Link, SkipLink, Heading, Text,
       Container, Stack, Grid
 - [x] Alert, scoped theming and class-based dark mode
+- [x] Interactive components (0.3.0): Tabs, Dialog with drawer placements, Tooltip, Select,
+      ToggleGroup, Collapsible, Spinner, Skeleton, plus warning colors
 - [ ] Form controls: Checkbox, Radio, Switch
-- [ ] Overlays: Dialog, Popover, Tooltip, Menu, Select
-- [ ] Composites: Tabs, Accordion, Toast, Combobox
+- [ ] Overlays: AlertDialog, Popover, Menu
+- [ ] Composites: Accordion, Toast, Combobox
 
 ## License
 

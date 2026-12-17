@@ -13,7 +13,7 @@ const meta = {
   argTypes: {
     variant: {
       control: 'inline-radio',
-      options: ['neutral', 'info', 'success', 'danger'],
+      options: ['neutral', 'info', 'success', 'warning', 'danger'],
     },
   },
   decorators: [
@@ -41,6 +41,9 @@ export const Variants: Story = {
       </Alert>
       <Alert variant="success" title="Message sent.">
         Thanks for writing. I will reply by email.
+      </Alert>
+      <Alert variant="warning" title="This run is taking longer than usual.">
+        Three steps are still waiting on a tool.
       </Alert>
       <Alert variant="danger" title="The message did not send.">
         Your text is still in the form.{' '}

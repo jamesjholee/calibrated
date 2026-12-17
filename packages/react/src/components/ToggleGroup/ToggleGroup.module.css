@@ -1,0 +1,138 @@
+/*
+ * Tier 3: component tokens, read with fallbacks and never declared here.
+ *
+ *   --ds-toggle-group-radius   --ds-toggle-group-bg
+ *   --ds-toggle-group-item-pressed-bg
+ */
+
+.root {
+  --_radius: var(--ds-toggle-group-radius, var(--ds-radius-md));
+
+  box-sizing: border-box;
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  max-width: 100%;
+  padding: 2px;
+  border: 1px solid var(--ds-color-border-default);
+  border-radius: var(--_radius);
+  background-color: var(--ds-toggle-group-bg, var(--ds-color-bg-subtle));
+  font-family: var(--ds-font-sans);
+}
+
+.root[data-orientation='vertical'] {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.fullWidth {
+  display: flex;
+}
+
+.fullWidth > .item {
+  flex: 1;
+}
+
+/* The heights sit inside the group's padding and border, so the whole group
+   matches Button and Input at the same size. */
+.sm {
+  --_height: calc(var(--ds-size-control-sm) - 6px);
+  --_padding-x: var(--ds-space-2);
+  --_font-size: var(--ds-font-size-sm);
+}
+
+.md {
+  --_height: calc(var(--ds-size-control-md) - 6px);
+  --_padding-x: var(--ds-space-3);
+  --_font-size: var(--ds-font-size-sm);
+}
+
+.lg {
+  --_height: calc(var(--ds-size-control-lg) - 6px);
+  --_padding-x: var(--ds-space-4);
+  --_font-size: var(--ds-font-size-md);
+}
+
+.item {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ds-space-2);
+  min-width: var(--_height);
+  height: var(--_height);
+  margin: 0;
+  padding: 0 var(--_padding-x);
+  /* Always present, so pressing an item does not change its size. */
+  border: 1px solid transparent;
+  border-radius: calc(var(--_radius) - 2px);
+  background-color: transparent;
+  color: var(--ds-color-fg-muted);
+  font-family: inherit;
+  font-size: var(--_font-size);
+  font-weight: var(--ds-font-weight-medium);
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  transition:
+    background-color var(--ds-duration-fast) var(--ds-easing-standard),
+    border-color var(--ds-duration-fast) var(--ds-easing-standard),
+    color var(--ds-duration-fast) var(--ds-easing-standard);
+}
+
+.item > svg {
+  flex-shrink: 0;
+  width: 1rem;
+  height: 1rem;
+}
+
+@media (hover: hover) {
+  .item:hover:not([data-disabled], [data-pressed]) {
+    background-color: var(--ds-color-bg-subtle-hover);
+    color: var(--ds-color-fg-default);
+  }
+}
+
+.item:active:not([data-disabled], [data-pressed]) {
+  background-color: var(--ds-color-bg-subtle-active);
+}
+
+/*
+ * Pressed is shown by a raised surface with a border, not by color alone. The
+ * border also survives forced-colors mode, where backgrounds are dropped.
+ */
+.item[data-pressed] {
+  border-color: var(--ds-color-border-strong);
+  background-color: var(--ds-toggle-group-item-pressed-bg, var(--ds-color-bg-surface));
+  box-shadow: var(--ds-shadow-xs);
+  color: var(--ds-color-fg-default);
+}
+
+@media (forced-colors: active) {
+  .item[data-pressed] {
+    border-color: Highlight;
+    border-width: 2px;
+  }
+}
+
+.item:focus-visible {
+  outline: 2px solid var(--ds-color-focus-ring);
+  outline-offset: 1px;
+}
+
+.item[data-disabled] {
+  color: var(--ds-color-fg-disabled);
+  cursor: not-allowed;
+}
+
+.item[data-disabled][data-pressed] {
+  border-color: var(--ds-color-border-default);
+  box-shadow: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .item {
+    transition: none;
+  }
+}

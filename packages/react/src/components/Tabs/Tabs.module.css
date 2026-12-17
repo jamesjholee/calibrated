@@ -1,0 +1,161 @@
+.root {
+  /*
+   * Tier 3: component tokens, read with fallbacks and never declared here.
+   *
+   *   --ds-tabs-indicator-color   --ds-tabs-indicator-size
+   *   --ds-tabs-gap               --ds-tabs-panel-padding
+   */
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  font-family: var(--ds-font-sans);
+}
+
+.root[data-orientation='vertical'] {
+  flex-direction: row;
+}
+
+/* ---------- List ---------- */
+
+.list {
+  position: relative;
+  display: flex;
+  flex-shrink: 0;
+  gap: var(--ds-tabs-gap, var(--ds-space-1));
+  /* The rule the selected tab's indicator sits on. */
+  box-shadow: inset 0 -1px 0 var(--ds-color-border-default);
+  /* A long list scrolls sideways on narrow screens instead of wrapping or clipping. */
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.list[data-orientation='vertical'] {
+  flex-direction: column;
+  box-shadow: inset -1px 0 0 var(--ds-color-border-default);
+  overflow-x: visible;
+}
+
+.sm {
+  --_height: var(--ds-size-control-sm);
+  --_padding-x: var(--ds-space-2);
+  --_font-size: var(--ds-font-size-sm);
+}
+
+.md {
+  --_height: var(--ds-size-control-md);
+  --_padding-x: var(--ds-space-3);
+  --_font-size: var(--ds-font-size-sm);
+}
+
+.lg {
+  --_height: var(--ds-size-control-lg);
+  --_padding-x: var(--ds-space-4);
+  --_font-size: var(--ds-font-size-md);
+}
+
+.fullWidth > .tab {
+  flex: 1;
+}
+
+/* ---------- Tab ---------- */
+
+.tab {
+  position: relative;
+  box-sizing: border-box;
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ds-space-2);
+  height: var(--_height);
+  margin: 0;
+  padding: 0 var(--_padding-x);
+  border: 0;
+  border-radius: var(--ds-radius-sm);
+  background: none;
+  color: var(--ds-color-fg-muted);
+  font-family: inherit;
+  font-size: var(--_font-size);
+  font-weight: var(--ds-font-weight-medium);
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  -webkit-user-select: none;
+  user-select: none;
+  transition: color var(--ds-duration-fast) var(--ds-easing-standard);
+}
+
+@media (hover: hover) {
+  .tab:hover:not([data-disabled]) {
+    color: var(--ds-color-fg-default);
+  }
+}
+
+/* Inset, so the ring is not clipped by the scrolling list. */
+.tab:focus-visible {
+  outline: 2px solid var(--ds-color-focus-ring);
+  outline-offset: -2px;
+}
+
+.tab[data-disabled] {
+  color: var(--ds-color-fg-disabled);
+  cursor: not-allowed;
+}
+
+.tab[data-active] {
+  color: var(--ds-color-fg-default);
+}
+
+/*
+ * The selected tab is marked by a bar as well as by its text color, so the state
+ * does not depend on color alone. The bar is a border, which Windows High Contrast
+ * mode keeps, where a background color would be dropped.
+ */
+.tab[data-active]::after {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  border-block-end: var(--ds-tabs-indicator-size, 2px) solid
+    var(--ds-tabs-indicator-color, var(--ds-color-accent-fg));
+  content: '';
+}
+
+.tab[data-orientation='vertical'] {
+  justify-content: flex-start;
+}
+
+.tab[data-orientation='vertical'][data-active]::after {
+  inset-block: 0;
+  inset-inline: auto 0;
+  border-block-end: 0;
+  border-inline-end: var(--ds-tabs-indicator-size, 2px) solid
+    var(--ds-tabs-indicator-color, var(--ds-color-accent-fg));
+}
+
+/* ---------- Panel ---------- */
+
+.panel {
+  flex: 1;
+  min-width: 0;
+  padding-block-start: var(--ds-tabs-panel-padding, var(--ds-space-4));
+  border-radius: var(--ds-radius-sm);
+  color: var(--ds-color-fg-default);
+  font-size: var(--ds-font-size-sm);
+  line-height: var(--ds-line-height-normal);
+}
+
+.panel[data-orientation='vertical'] {
+  padding-block-start: 0;
+  padding-inline-start: var(--ds-tabs-panel-padding, var(--ds-space-4));
+}
+
+.panel:focus-visible {
+  outline: 2px solid var(--ds-color-focus-ring);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tab {
+    transition: none;
+  }
+}
