@@ -17,6 +17,7 @@ export * from './components/Stack';
 export * from './components/Tabs';
 export * from './components/Text';
 export * from './components/Textarea';
+export * from './components/Tooltip';
 export * from './components/VisuallyHidden';
 export { formatCount } from './utils/formatCount';
 export type { FormatCountOptions } from './utils/formatCount';

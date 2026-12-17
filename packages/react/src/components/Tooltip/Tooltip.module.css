@@ -1,0 +1,83 @@
+/*
+ * Tier 3: component tokens, read with fallbacks and never declared here.
+ *
+ *   --ds-tooltip-bg      --ds-tooltip-fg
+ *   --ds-tooltip-radius  --ds-tooltip-max-width
+ *
+ * The default colors swap the page's text and background colors, so the tooltip
+ * stands out in both themes and keeps the same contrast as body text.
+ */
+
+.positioner {
+  z-index: var(--ds-z-tooltip);
+}
+
+.popup {
+  --_bg: var(--ds-tooltip-bg, var(--ds-color-fg-default));
+
+  box-sizing: border-box;
+  max-width: min(var(--ds-tooltip-max-width, 20rem), var(--available-width));
+  padding: var(--ds-space-1) var(--ds-space-2);
+  border-radius: var(--ds-tooltip-radius, var(--ds-radius-sm));
+  background-color: var(--_bg);
+  box-shadow: var(--ds-shadow-md);
+  color: var(--ds-tooltip-fg, var(--ds-color-bg-canvas));
+  font-family: var(--ds-font-sans);
+  font-size: var(--ds-font-size-xs);
+  font-weight: var(--ds-font-weight-medium);
+  line-height: var(--ds-line-height-normal);
+  overflow-wrap: anywhere;
+  transform-origin: var(--transform-origin);
+  transition:
+    opacity var(--ds-duration-fast) var(--ds-easing-standard),
+    transform var(--ds-duration-fast) var(--ds-easing-standard);
+}
+
+.popup[data-starting-style],
+.popup[data-ending-style] {
+  opacity: 0;
+  transform: scale(0.96);
+}
+
+/* Moving from one tooltip to the next in a group shows the next one at once. */
+.popup[data-instant] {
+  transition: none;
+}
+
+/* Forced-colors mode drops backgrounds, so the edge needs a real border. */
+@media (forced-colors: active) {
+  .popup {
+    border: 1px solid CanvasText;
+  }
+}
+
+.arrow {
+  width: 8px;
+  height: 8px;
+  background-color: var(--_bg);
+  transform: rotate(45deg);
+}
+
+.arrow[data-side='top'] {
+  bottom: -4px;
+}
+
+.arrow[data-side='bottom'] {
+  top: -4px;
+}
+
+.arrow[data-side='left'],
+.arrow[data-side='inline-start'] {
+  right: -4px;
+}
+
+.arrow[data-side='right'],
+.arrow[data-side='inline-end'] {
+  left: -4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .popup {
+    transition: none;
+  }
+}
