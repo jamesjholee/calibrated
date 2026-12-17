@@ -2,13 +2,37 @@ import * as React from 'react';
 import { cx } from '../../utils/cx';
 import styles from './Alert.module.css';
 
-export type AlertVariant = 'neutral' | 'info' | 'success' | 'danger';
+export type AlertVariant = 'neutral' | 'info' | 'success' | 'warning' | 'danger';
 
-const iconPath: Record<AlertVariant, React.ReactNode> = {
-  neutral: <path d="M10 9v5M10 6.5v.01" />,
-  info: <path d="M10 9v5M10 6.5v.01" />,
-  success: <path d="M6.5 10.5l2.5 2.5 4.5-5.5" />,
-  danger: <path d="M10 6v5M10 13.5v.01" />,
+const circle = <circle cx="10" cy="10" r="7.5" />;
+
+/** Warning uses a triangle, so it differs from danger by shape as well as color. */
+const icon: Record<AlertVariant, React.ReactNode> = {
+  neutral: (
+    <>
+      {circle}
+      <path d="M10 9v5M10 6.5v.01" />
+    </>
+  ),
+  info: (
+    <>
+      {circle}
+      <path d="M10 9v5M10 6.5v.01" />
+    </>
+  ),
+  success: (
+    <>
+      {circle}
+      <path d="M6.5 10.5l2.5 2.5 4.5-5.5" />
+    </>
+  ),
+  warning: <path d="M10 3l7.5 13.5h-15zM10 8.5v3.5M10 14.25v.01" />,
+  danger: (
+    <>
+      {circle}
+      <path d="M10 6v5M10 13.5v.01" />
+    </>
+  ),
 };
 
 export interface AlertProps extends Omit<React.ComponentPropsWithoutRef<'div'>, 'title'> {
@@ -45,8 +69,7 @@ export const Alert = React.forwardRef<HTMLDivElement, AlertProps>(function Alert
         strokeLinejoin="round"
         aria-hidden="true"
       >
-        <circle cx="10" cy="10" r="7.5" />
-        {iconPath[variant]}
+        {icon[variant]}
       </svg>
       <div className={styles.content}>
         {title && <span className={styles.title}>{title}</span>}

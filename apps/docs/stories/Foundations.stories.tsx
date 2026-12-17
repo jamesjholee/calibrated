@@ -110,8 +110,24 @@ export const Colors: Story = {
             'color-danger-bg-active',
             'color-danger-bg-subtle',
             'color-on-danger',
+          ]}
+        />
+      </Section>
+      <Section title="Semantic: success and warning">
+        <Swatches
+          names={[
+            'color-success-bg',
+            'color-success-bg-hover',
+            'color-success-bg-active',
             'color-success-bg-subtle',
             'color-success-fg',
+            'color-on-success',
+            'color-warning-bg',
+            'color-warning-bg-hover',
+            'color-warning-bg-active',
+            'color-warning-bg-subtle',
+            'color-warning-fg',
+            'color-on-warning',
           ]}
         />
       </Section>
@@ -129,7 +145,10 @@ export const Colors: Story = {
         />
       </Section>
       <Section title="Primitive: green">
-        <Swatches names={steps('green', [50, 300, 700, 900])} />
+        <Swatches names={steps('green', [50, 100, 200, 300, 700, 800, 900])} />
+      </Section>
+      <Section title="Primitive: amber">
+        <Swatches names={steps('amber', [50, 100, 300, 400, 500, 600, 700, 800, 900])} />
       </Section>
       <Section title="Primitive: red">
         <Swatches names={steps('red', [50, 100, 300, 400, 500, 600, 700, 800, 900])} />

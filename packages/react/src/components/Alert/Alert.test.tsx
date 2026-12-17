@@ -41,4 +41,13 @@ describe('Alert', () => {
     );
     expect(await getA11yViolations(container)).toEqual([]);
   });
+
+  it('is a polite status for the warning variant, with its own icon shape', () => {
+    render(<Alert variant="warning" title="Slow run." />);
+    const alert = screen.getByRole('status');
+
+    expect(alert).toHaveClass('warning');
+    expect(alert.querySelector('svg circle')).toBeNull();
+    expect(alert.querySelector('svg path')).toBeInTheDocument();
+  });
 });

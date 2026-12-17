@@ -39,6 +39,11 @@
   --_fg: var(--ds-color-success-fg);
 }
 
+.warning {
+  --_bg: var(--ds-color-warning-bg-subtle);
+  --_fg: var(--ds-color-warning-fg);
+}
+
 .outline {
   --_bg: transparent;
   --_fg: var(--ds-color-fg-muted);

@@ -8,7 +8,7 @@ const meta = {
   argTypes: {
     variant: {
       control: 'inline-radio',
-      options: ['neutral', 'accent', 'success', 'danger', 'outline'],
+      options: ['neutral', 'accent', 'success', 'warning', 'danger', 'outline'],
     },
     size: { control: 'inline-radio', options: ['sm', 'md'] },
   },
@@ -32,6 +32,9 @@ export const Variants: Story = {
       </Badge>
       <Badge {...args} variant="success">
         Success
+      </Badge>
+      <Badge {...args} variant="warning">
+        Warning
       </Badge>
       <Badge {...args} variant="danger">
         Danger

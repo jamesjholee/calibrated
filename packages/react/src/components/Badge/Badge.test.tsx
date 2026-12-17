@@ -61,4 +61,9 @@ describe('Badge', () => {
     const { container } = render(<Badge variant="danger">Deprecated</Badge>);
     expect(await getA11yViolations(container)).toEqual([]);
   });
+
+  it('applies the warning variant', () => {
+    render(<Badge variant="warning">Slow</Badge>);
+    expect(screen.getByText('Slow')).toHaveClass('warning');
+  });
 });
