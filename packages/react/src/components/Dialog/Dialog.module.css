@@ -1,0 +1,291 @@
+/*
+ * Tier 3: component tokens, read with fallbacks and never declared here.
+ *
+ *   --ds-dialog-radius    --ds-dialog-padding
+ *   --ds-dialog-width     overrides the width that `size` sets
+ */
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: var(--ds-z-overlay);
+  min-height: 100dvh;
+  background-color: var(--ds-color-backdrop);
+  transition: opacity var(--ds-duration-base) var(--ds-easing-standard);
+}
+
+/* iOS Safari: a fixed backdrop can stop short of the edges of the visible viewport. */
+@supports (-webkit-touch-callout: none) {
+  .backdrop {
+    position: absolute;
+  }
+}
+
+.backdrop[data-starting-style],
+.backdrop[data-ending-style] {
+  opacity: 0;
+}
+
+/* The viewport positions the popup. Its alignment is what `placement` changes. */
+.viewport {
+  position: fixed;
+  inset: 0;
+  z-index: var(--ds-z-modal);
+  box-sizing: border-box;
+  display: flex;
+  /* Clicks on the empty area reach the backdrop, which closes the dialog. */
+  pointer-events: none;
+}
+
+.popup {
+  --_padding: var(--ds-dialog-padding, var(--ds-space-5));
+  --_radius: var(--ds-dialog-radius, var(--ds-radius-lg));
+
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  width: var(--ds-dialog-width, var(--_width));
+  max-width: 100%;
+  max-height: 100%;
+  border: 1px solid var(--ds-color-border-default);
+  background-color: var(--ds-color-bg-surface);
+  box-shadow: var(--ds-shadow-lg);
+  color: var(--ds-color-fg-default);
+  font-family: var(--ds-font-sans);
+  pointer-events: auto;
+  transition:
+    transform var(--ds-duration-slow) var(--ds-easing-standard),
+    opacity var(--ds-duration-base) var(--ds-easing-standard);
+}
+
+/* The popup takes focus itself when it holds nothing focusable. */
+.popup:focus-visible {
+  outline: 2px solid var(--ds-color-focus-ring);
+  outline-offset: -2px;
+}
+
+/* ---------- Placement: center ---------- */
+
+.viewport[data-placement='center'] {
+  align-items: center;
+  justify-content: center;
+  padding: var(--ds-space-4);
+}
+
+.center {
+  border-radius: var(--_radius);
+}
+
+.center[data-starting-style],
+.center[data-ending-style] {
+  opacity: 0;
+  transform: scale(0.97);
+}
+
+/* ---------- Placement: right and left (side drawers) ---------- */
+
+.viewport[data-placement='right'] {
+  justify-content: flex-end;
+}
+
+.viewport[data-placement='left'] {
+  justify-content: flex-start;
+}
+
+.right,
+.left {
+  height: 100%;
+  border-block: 0;
+}
+
+.right {
+  border-inline-end: 0;
+}
+
+.left {
+  border-inline-start: 0;
+}
+
+.right[data-starting-style],
+.right[data-ending-style] {
+  transform: translateX(100%);
+}
+
+.left[data-starting-style],
+.left[data-ending-style] {
+  transform: translateX(-100%);
+}
+
+/* ---------- Placement: bottom (sheet) ---------- */
+
+.viewport[data-placement='bottom'] {
+  align-items: flex-end;
+}
+
+.bottom {
+  width: 100%;
+  max-height: var(--_sheet-height);
+  border-inline: 0;
+  border-block-end: 0;
+  border-start-start-radius: var(--_radius);
+  border-start-end-radius: var(--_radius);
+  /* Keeps content clear of the home indicator on phones. */
+  padding-block-end: env(safe-area-inset-bottom);
+}
+
+.bottom[data-starting-style],
+.bottom[data-ending-style] {
+  transform: translateY(100%);
+}
+
+/* ---------- Sizes ---------- */
+
+.sm {
+  --_width: 24rem;
+  --_sheet-height: 40%;
+}
+
+.md {
+  --_width: 32rem;
+  --_sheet-height: 60%;
+}
+
+.lg {
+  --_width: 48rem;
+  --_sheet-height: 85%;
+}
+
+/* Fills the screen, whatever the placement. */
+.full {
+  --_width: 100%;
+  --_sheet-height: 100%;
+  --_radius: 0;
+
+  height: 100%;
+  border: 0;
+}
+
+.viewport[data-size='full'] {
+  padding: 0;
+}
+
+/* ---------- Parts ---------- */
+
+/*
+ * Title and description stack in the first column. The close button sits in the
+ * second, wherever it appears among the header's children.
+ */
+.header {
+  display: grid;
+  flex-shrink: 0;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--ds-space-1) var(--ds-space-3);
+  align-items: start;
+  padding: var(--_padding) var(--_padding) 0;
+}
+
+.header > * {
+  grid-column: 1;
+}
+
+.header > .closeButton {
+  grid-row: 1 / span 2;
+  grid-column: 2;
+}
+
+.title {
+  margin: 0;
+  font-size: var(--ds-font-size-lg);
+  font-weight: var(--ds-font-weight-semibold);
+  line-height: var(--ds-line-height-tight);
+}
+
+.description {
+  margin: 0;
+  color: var(--ds-color-fg-muted);
+  font-size: var(--ds-font-size-sm);
+  line-height: var(--ds-line-height-normal);
+}
+
+/* The body is the part that scrolls, so the header and footer stay in view. */
+.body {
+  flex: 1;
+  min-height: 0;
+  padding: var(--ds-space-4) var(--_padding);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  font-size: var(--ds-font-size-sm);
+  line-height: var(--ds-line-height-normal);
+}
+
+.body:last-child {
+  padding-block-end: var(--_padding);
+}
+
+.footer {
+  display: flex;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--ds-space-2);
+  padding: 0 var(--_padding) var(--_padding);
+}
+
+.closeButton {
+  box-sizing: border-box;
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: var(--ds-size-control-sm);
+  height: var(--ds-size-control-sm);
+  /* Pulls the button into the padding so its icon lines up with the popup's edge. */
+  margin: calc(var(--ds-space-1) * -1) calc(var(--ds-space-2) * -1) 0 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--ds-radius-md);
+  background-color: transparent;
+  color: var(--ds-color-fg-muted);
+  cursor: pointer;
+  transition:
+    background-color var(--ds-duration-fast) var(--ds-easing-standard),
+    color var(--ds-duration-fast) var(--ds-easing-standard);
+}
+
+.closeButton > svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+@media (hover: hover) {
+  .closeButton:hover {
+    background-color: var(--ds-color-bg-subtle);
+    color: var(--ds-color-fg-default);
+  }
+}
+
+.closeButton:active {
+  background-color: var(--ds-color-bg-subtle-hover);
+}
+
+.closeButton:focus-visible {
+  outline: 2px solid var(--ds-color-focus-ring);
+  outline-offset: 2px;
+}
+
+/* A larger touch target on touch screens. */
+@media (pointer: coarse) {
+  .closeButton {
+    width: var(--ds-size-control-md);
+    height: var(--ds-size-control-md);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .backdrop,
+  .popup,
+  .closeButton {
+    transition: none;
+  }
+}

@@ -46,6 +46,7 @@ export const color = {
     fg: v('color-success-fg'),
   },
   focusRing: v('color-focus-ring'),
+  backdrop: v('color-backdrop'),
 } as const;
 
 export const space = {

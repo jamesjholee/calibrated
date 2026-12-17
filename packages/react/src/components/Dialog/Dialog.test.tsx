@@ -1,0 +1,236 @@
+import * as React from 'react';
+import { render, screen, waitFor } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { getA11yViolations } from '../../test/axe';
+import { Button } from '../Button';
+import { Dialog } from '.';
+
+type ExampleProps = {
+  root?: Partial<React.ComponentProps<typeof Dialog.Root>>;
+  popup?: Partial<React.ComponentProps<typeof Dialog.Popup>>;
+};
+
+function Example({ root, popup }: ExampleProps) {
+  return (
+    <Dialog.Root {...root}>
+      <Dialog.Trigger render={<Button variant="secondary" />}>Settings</Dialog.Trigger>
+      <Dialog.Popup {...popup}>
+        <Dialog.Header>
+          <Dialog.Title>API key</Dialog.Title>
+          <Dialog.Description>Stored in this browser only.</Dialog.Description>
+          <Dialog.CloseButton />
+        </Dialog.Header>
+        <Dialog.Body>
+          <input aria-label="Key" />
+        </Dialog.Body>
+        <Dialog.Footer>
+          <Dialog.Close render={<Button variant="ghost" />}>Cancel</Dialog.Close>
+          <Button>Save</Button>
+        </Dialog.Footer>
+      </Dialog.Popup>
+    </Dialog.Root>
+  );
+}
+
+const open = async (user: ReturnType<typeof userEvent.setup>) => {
+  await user.click(screen.getByRole('button', { name: 'Settings' }));
+  return screen.findByRole('dialog');
+};
+
+describe('Dialog', () => {
+  let consoleError: ReturnType<typeof vi.spyOn>;
+
+  beforeEach(() => {
+    consoleError = vi.spyOn(console, 'error').mockImplementation(() => {});
+  });
+
+  afterEach(() => {
+    consoleError.mockRestore();
+  });
+
+  it('is closed until the trigger is activated', async () => {
+    const user = userEvent.setup();
+    render(<Example />);
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+
+    const trigger = screen.getByRole('button', { name: 'Settings' });
+    expect(trigger).toHaveAttribute('aria-expanded', 'false');
+    await open(user);
+    expect(trigger).toHaveAttribute('aria-expanded', 'true');
+  });
+
+  it('is named by its title and described by its description', async () => {
+    const user = userEvent.setup();
+    render(<Example />);
+    const dialog = await open(user);
+
+    expect(dialog).toHaveAccessibleName('API key');
+    expect(dialog).toHaveAccessibleDescription('Stored in this browser only.');
+    expect(
+      screen.getByRole('heading', { level: 2, name: 'API key' }),
+    ).toBeInTheDocument();
+  });
+
+  it('moves focus inside when it opens', async () => {
+    const user = userEvent.setup();
+    render(<Example />);
+    const dialog = await open(user);
+    await waitFor(() =>
+      expect(dialog).toContainElement(document.activeElement as HTMLElement),
+    );
+  });
+
+  // The Tab cycle itself depends on browser focus behavior that jsdom does not
+  // reproduce, so it is verified in a real browser against the Storybook build.
+  // This test covers the other half of modality: the page behind is hidden from
+  // assistive technology while the dialog is open.
+  it('hides the rest of the page from assistive technology while open', async () => {
+    const user = userEvent.setup();
+    render(
+      <>
+        <a href="#elsewhere">Elsewhere</a>
+        <Example />
+      </>,
+    );
+    expect(screen.getByRole('link', { name: 'Elsewhere' })).toBeInTheDocument();
+
+    await open(user);
+    expect(screen.queryByRole('link', { name: 'Elsewhere' })).not.toBeInTheDocument();
+
+    await user.keyboard('{Escape}');
+    await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
+    expect(screen.getByRole('link', { name: 'Elsewhere' })).toBeInTheDocument();
+  });
+
+  it('closes on Escape and returns focus to the trigger', async () => {
+    const user = userEvent.setup();
+    render(<Example />);
+    await open(user);
+
+    await user.keyboard('{Escape}');
+    await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
+    expect(screen.getByRole('button', { name: 'Settings' })).toHaveFocus();
+  });
+
+  it('closes from the labelled icon button', async () => {
+    const user = userEvent.setup();
+    render(<Example />);
+    await open(user);
+
+    await user.click(screen.getByRole('button', { name: 'Close' }));
+    await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
+  });
+
+  it('closes from a Dialog.Close composed with a Button', async () => {
+    const user = userEvent.setup();
+    render(<Example />);
+    await open(user);
+
+    const cancel = screen.getByRole('button', { name: 'Cancel' });
+    expect(cancel).toHaveClass('ghost');
+    await user.click(cancel);
+    await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
+  });
+
+  it('lets the close button label be translated', async () => {
+    const user = userEvent.setup();
+    render(
+      <Dialog.Root>
+        <Dialog.Trigger>Open</Dialog.Trigger>
+        <Dialog.Popup>
+          <Dialog.Header>
+            <Dialog.Title>Titel</Dialog.Title>
+            <Dialog.CloseButton label="Schließen" />
+          </Dialog.Header>
+        </Dialog.Popup>
+      </Dialog.Root>,
+    );
+    await user.click(screen.getByRole('button', { name: 'Open' }));
+    expect(await screen.findByRole('button', { name: 'Schließen' })).toBeInTheDocument();
+  });
+
+  it('can be controlled', async () => {
+    const user = userEvent.setup();
+    const onOpenChange = vi.fn();
+    render(<Example root={{ open: true, onOpenChange }} />);
+
+    expect(await screen.findByRole('dialog')).toBeInTheDocument();
+    await user.keyboard('{Escape}');
+    expect(onOpenChange).toHaveBeenCalledWith(false, expect.anything());
+    // The parent did not update `open`, so the dialog stays.
+    expect(screen.getByRole('dialog')).toBeInTheDocument();
+  });
+
+  it('applies placement, size and custom classes and forwards the ref', async () => {
+    const user = userEvent.setup();
+    const ref = React.createRef<HTMLDivElement>();
+    render(
+      <Example popup={{ placement: 'right', size: 'lg', className: 'custom', ref }} />,
+    );
+    const dialog = await open(user);
+
+    expect(dialog).toHaveClass('popup', 'right', 'lg', 'custom');
+    expect(ref.current).toBe(dialog);
+    expect(dialog.parentElement).toHaveAttribute('data-placement', 'right');
+  });
+
+  it('defaults to a centered, medium dialog', async () => {
+    const user = userEvent.setup();
+    render(<Example />);
+    expect(await open(user)).toHaveClass('center', 'md');
+  });
+
+  it('warns in development when the dialog has no accessible name', async () => {
+    const user = userEvent.setup();
+    render(
+      <Dialog.Root>
+        <Dialog.Trigger>Open</Dialog.Trigger>
+        <Dialog.Popup>
+          <Dialog.Body>No title here.</Dialog.Body>
+        </Dialog.Popup>
+      </Dialog.Root>,
+    );
+    await user.click(screen.getByRole('button', { name: 'Open' }));
+    await screen.findByRole('dialog');
+
+    await waitFor(() =>
+      expect(consoleError).toHaveBeenCalledWith(
+        expect.stringContaining('Dialog.Popup has no accessible name'),
+      ),
+    );
+  });
+
+  it('does not warn when a title or an aria-label names the dialog', async () => {
+    const user = userEvent.setup();
+    const { unmount } = render(<Example />);
+    await open(user);
+    await new Promise((resolve) => setTimeout(resolve, 20));
+    unmount();
+
+    render(
+      <Dialog.Root>
+        <Dialog.Trigger>Open</Dialog.Trigger>
+        <Dialog.Popup aria-label="Step detail">
+          <Dialog.Body>Named by aria-label.</Dialog.Body>
+        </Dialog.Popup>
+      </Dialog.Root>,
+    );
+    await user.click(screen.getByRole('button', { name: 'Open' }));
+    expect(
+      await screen.findByRole('dialog', { name: 'Step detail' }),
+    ).toBeInTheDocument();
+    await new Promise((resolve) => setTimeout(resolve, 20));
+
+    expect(consoleError).not.toHaveBeenCalledWith(
+      expect.stringContaining('Dialog.Popup has no accessible name'),
+    );
+  });
+
+  it('has no accessibility violations when open', async () => {
+    const user = userEvent.setup();
+    render(<Example />);
+    await open(user);
+    // The dialog renders in a portal, so the whole document is checked.
+    expect(await getA11yViolations(document.body)).toEqual([]);
+  });
+});
